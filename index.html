@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlueFox Tools - 个人小工具站</title>
+<meta name="description" content="BlueFox Tools：纯前端个人小工具站，包含字数统计、随机密码生成、时间戳转换、JSON 格式化与 URL 编解码。">
+<style>
+:root{--blue:#2563eb;--ink:#172033;--muted:#5b6b82;--bg:#eef4ff;--card:#fff;--line:#dbe5f3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#dbeafe,var(--bg) 320px);color:var(--ink)}
+header{max-width:1080px;margin:0 auto;padding:56px 20px 28px;text-align:center}
+.logo{font-size:52px}h1{margin:8px 0;font-size:42px;letter-spacing:.5px}.sub{color:var(--muted);font-size:17px;line-height:1.7}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}nav a{color:var(--blue);background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;text-decoration:none}
+main{max-width:1080px;margin:0 auto;padding:10px 20px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+h2{margin:0 0 8px;font-size:22px}.desc{color:var(--muted);line-height:1.6;margin:0 0 14px}
+textarea,input,select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font:inherit;background:#fbfdff}textarea{min-height:118px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1}
+button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 16px;font:inherit;cursor:pointer}button.secondary{background:#e2e8f0;color:var(--ink)}button:hover{filter:brightness(1.07)}
+.out{background:#f1f5f9;border-radius:10px;padding:12px;margin-top:12px;min-height:46px;word-break:break-all;white-space:pre-wrap;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.stat{background:#eff6ff;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:24px;color:var(--blue)}
+label{display:block;margin:10px 0 6px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:10px 20px 44px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🦊</div>
+<h1>BlueFox Tools</h1>
+<p class="sub">一个个人非商业小工具站。所有工具都在浏览器本地运行，输入内容不会上传到服务器，打开即可使用。</p>
+<nav><a href="#count">字数统计</a><a href="#password">随机密码</a><a href="#time">时间戳转换</a><a href="#json">JSON 格式化</a><a href="#url">URL 编解码</a></nav>
+</header>
+<main>
+<section id="count">
+<h2>📝 字数统计</h2>
+<p class="desc">粘贴文章或段落，实时统计字符、汉字、英文单词与行数，适合写作和投稿前检查。</p>
+<textarea id="countInput" placeholder="在这里输入或粘贴文本……">你好，BlueFox Tools！这是一个可以真正使用的小工具。</textarea>
+<div class="stats">
+<div class="stat"><b id="statChars">0</b>总字符</div>
+<div class="stat"><b id="statNoSpace">0</b>不含空白</div>
+<div class="stat"><b id="statChinese">0</b>汉字</div>
+<div class="stat"><b id="statWords">0</b>英文单词</div>
+<div class="stat"><b id="statLines">0</b>行数</div>
+<div class="stat"><b id="statParas">0</b>段落</div>
+</div>
+</section>
+<section id="password">
+<h2>🔐 随机密码生成</h2>
+<p class="desc">使用浏览器加密随机数生成密码，可自定义长度，并选择是否包含符号。</p>
+<label for="pwdLength">密码长度（8–64）</label>
+<input id="pwdLength" type="number" min="8" max="64" value="18">
+<label><input id="pwdSymbols" type="checkbox" checked style="width:auto"> 包含符号 !@#$%^&amp;*</label>
+<div class="row"><button id="genPwd">生成密码</button><button class="secondary" id="copyPwd">复制密码</button></div>
+<div class="out" id="pwdOut">点击“生成密码”试试。</div>
+</section>
+<section id="time">
+<h2>🕒 时间戳转换</h2>
+<p class="desc">在 Unix 时间戳（秒或毫秒）与本地日期时间之间互相转换。</p>
+<label for="tsInput">时间戳（秒或毫秒）</label>
+<input id="tsInput" type="text" inputmode="numeric" placeholder="例如 1765680000">
+<div class="row"><button id="tsToDate">转日期</button><button class="secondary" id="nowTs">填入当前时间</button></div>
+<label for="dateInput">日期时间</label>
+<input id="dateInput" type="datetime-local">
+<div class="row"><button id="dateToTs">转时间戳</button></div>
+<div class="out" id="timeOut">转换结果会显示在这里。</div>
+</section>
+<section id="json">
+<h2>🧩 JSON 格式化</h2>
+<p class="desc">校验并美化 JSON，或把 JSON 压缩成一行，方便调试接口与配置文件。</p>
+<textarea id="jsonInput">{"name":"BlueFox","tools":["count","password","json"],"free":true}</textarea>
+<div class="row"><button id="jsonFormat">格式化</button><button class="secondary" id="jsonMinify">压缩</button></div>
+<div class="out" id="jsonOut">结果会显示在这里。</div>
+</section>
+<section id="url">
+<h2>🔗 URL 编解码</h2>
+<p class="desc">对网址参数或中文文本进行 encodeURIComponent 编码与解码。</p>
+<textarea id="urlInput" placeholder="输入要编码或解码的文本">你好 BlueFox &amp; tools</textarea>
+<div class="row"><button id="urlEncode">编码</button><button class="secondary" id="urlDecode">解码</button></div>
+<div class="out" id="urlOut">结果会显示在这里。</div>
+</section>
+<section>
+<h2>ℹ️ 关于本站</h2>
+<p class="desc">BlueFox Tools 是个人学习与日常使用的小工具集合，纯 HTML、CSS 与 JavaScript 实现，不收集数据、不需要注册、没有广告，也不出售任何服务。后续会继续补充颜色转换、日期计算等小工具。</p>
+<p class="desc">使用提示：密码生成后请保存到自己的密码管理器中；JSON 与文本处理都在本地完成，刷新页面即可清空输入。</p>
+</section>
+</main>
+<footer>BlueFox Tools · 个人非商业小工具站<br>所有计算均在浏览器本地完成</footer>
+<script>
+const $=id=>document.getElementById(id);
+function updateCount(){const t=$('countInput').value;$('statChars').textContent=t.length;$('statNoSpace').textContent=t.replace(/\s/g,'').length;$('statChinese').textContent=(t.match(/[\u4e00-\u9fff]/g)||[]).length;$('statWords').textContent=(t.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).length;$('statLines').textContent=t?t.split(/\n/).length:0;$('statParas').textContent=t.trim()?t.trim().split(/\n\s*\n/).length:0;}
+$('countInput').addEventListener('input',updateCount);updateCount();
+function genPassword(){let len=Math.min(64,Math.max(8,parseInt($('pwdLength').value||'18',10)));$('pwdLength').value=len;let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';if($('pwdSymbols').checked)chars+='!@#$%^&*_-+=';const buf=new Uint32Array(len);crypto.getRandomValues(buf);let pwd='';for(let i=0;i<len;i++)pwd+=chars[buf[i]%chars.length];$('pwdOut').textContent=pwd;}
+$('genPwd').addEventListener('click',genPassword);genPassword();
+$('copyPwd').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('pwdOut').textContent);$('copyPwd').textContent='已复制 ✓';setTimeout(()=>$('copyPwd').textContent='复制密码',1500);}catch(e){$('pwdOut').textContent+='\n（浏览器未允许自动复制，请手动复制）';}});
+$('nowTs').addEventListener('click',()=>{const now=Date.now();$('tsInput').value=Math.floor(now/1000);$('timeOut').textContent='当前时间戳（秒）：'+Math.floor(now/1000)+'\n当前时间戳（毫秒）：'+now+'\n本地时间：'+new Date(now).toLocaleString('zh-CN');});
+$('tsToDate').addEventListener('click',()=>{const raw=$('tsInput').value.trim();const n=Number(raw);if(!raw||!isFinite(n)){$('timeOut').textContent='请输入有效的时间戳数字。';return;}const ms=Math.abs(n)<100000000000?n*1000:n;const d=new Date(ms);$('timeOut').textContent='本地时间：'+d.toLocaleString('zh-CN')+'\nISO 时间：'+d.toISOString()+'\n时间戳（秒）：'+Math.floor(ms/1000)+'\n时间戳（毫秒）：'+ms;});
+$('dateToTs').addEventListener('click',()=>{const v=$('dateInput').value;if(!v){$('timeOut').textContent='请先选择日期时间。';return;}const d=new Date(v);$('timeOut').textContent='本地时间：'+d.toLocaleString('zh-CN')+'\n时间戳（秒）：'+Math.floor(d.getTime()/1000)+'\n时间戳（毫秒）：'+d.getTime();});
+function handleJson(minify){try{const obj=JSON.parse($('jsonInput').value);$('jsonOut').textContent=minify?JSON.stringify(obj):JSON.stringify(obj,null,2);}catch(e){$('jsonOut').textContent='JSON 格式有误：'+e.message;}}
+$('jsonFormat').addEventListener('click',()=>handleJson(false));
+$('jsonMinify').addEventListener('click',()=>handleJson(true));handleJson(false);
+$('urlEncode').addEventListener('click',()=>{$('urlOut').textContent=encodeURIComponent($('urlInput').value);});
+$('urlDecode').addEventListener('click',()=>{try{$('urlOut').textContent=decodeURIComponent($('urlInput').value.trim());}catch(e){$('urlOut').textContent='解码失败：输入不是有效的 URL 编码。';}});
+</script>
+</body>
+</html>
