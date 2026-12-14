@@ -2,6 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=f7ca95f0-4543-4773-b195-5cd248d51d88
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlueFox Tools - 个人小工具站</title>
 <meta name="description" content="BlueFox Tools：纯前端个人小工具站，包含字数统计、随机密码生成、时间戳转换、JSON 格式化与 URL 编解码。">
@@ -27,9 +30,10 @@ label{display:block;margin:10px 0 6px;color:var(--muted)}footer{text-align:cente
 <div class="logo">🦊</div>
 <h1>BlueFox Tools</h1>
 <p class="sub">一个个人非商业小工具站。所有工具都在浏览器本地运行，输入内容不会上传到服务器，打开即可使用。</p>
-<nav><a href="#count">字数统计</a><a href="#password">随机密码</a><a href="#time">时间戳转换</a><a href="#json">JSON 格式化</a><a href="#url">URL 编解码</a></nav>
+<nav><a href="/wecost/">同望造价工作台</a><a href="https://bluefox7392-leijin.go.altare.global/">累进费计算工具</a><a href="#count">字数统计</a><a href="#password">随机密码</a><a href="#time">时间戳转换</a><a href="#json">JSON 格式化</a><a href="#url">URL 编解码</a></nav>
 </header>
 <main>
+<section id="pro-tools"><h2>🧮 专业工具</h2><p class="desc">造价相关工具，点开直接用。</p><div class="row"><a href="/wecost/" style="flex:1;text-decoration:none;background:#eff6ff;border-radius:12px;padding:16px;color:inherit"><b>同望造价工作台</b><br><span style="color:#64748b">公式求解、招标文本识别、模板切换</span></a><a href="https://bluefox7392-leijin.go.altare.global/" style="flex:1;text-decoration:none;background:#fff7ed;border-radius:12px;padding:16px;color:inherit"><b>累进费计算工具</b><br><span style="color:#64748b">粘贴费率表截图，自动识别计算</span></a></div></section>
 <section id="count">
 <h2>📝 字数统计</h2>
 <p class="desc">粘贴文章或段落，实时统计字符、汉字、英文单词与行数，适合写作和投稿前检查。</p>
@@ -102,3 +106,4 @@ $('urlDecode').addEventListener('click',()=>{try{$('urlOut').textContent=decodeU
 </script>
 </body>
 </html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="f7ca95f0-4543-4773-b195-5cd248d51d88" data-app-host="app.netlify.com" data-account-tier="free"></script>
