@@ -1,36 +1,46 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BlueFox 造价工具箱</title><style>
+<title>BlueFox 造价工具箱</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦊</text></svg>"><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;display:flex;height:100dvh;background:#0b1220}
-aside{width:188px;flex:none;background:#0f1a2e;color:#e2e8f0;display:flex;flex-direction:column;padding:16px 12px;gap:8px;border-right:1px solid #1e293b}
+aside{width:188px;flex:none;background:#0f1a2e;color:#e2e8f0;display:flex;flex-direction:column;padding:16px 12px;gap:8px;border-right:1px solid #1e293b;transition:width .15s}
+aside.mini{width:48px;padding:16px 4px}aside.mini .logo,aside.mini button small,aside.mini .foot,aside.mini button .t{display:none}
 .logo{font-size:17px;font-weight:700;padding:2px 8px 14px}.logo span{color:#60a5fa}
 button{border:1px solid transparent;background:transparent;color:#cbd5e1;text-align:left;padding:12px;border-radius:10px;font:inherit;cursor:pointer;transition:.15s}
 button:hover{background:#16233c}button.active{background:#1d4ed8;color:#fff;border-color:#3b82f6}
 button small{display:block;color:#94a3b8;font-size:11px;margin-top:2px}button.active small{color:#bfdbfe}
+#toggle{text-align:center;padding:6px}
 .foot{color:#64748b;padding:0 8px;line-height:1.7;margin-top:auto;font-size:11px}
-main{flex:1;min-width:0;position:relative;background:#0b1220}
-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .15s}
+main{flex:1;min-width:0;position:relative;background:#161618}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#161618;opacity:0;pointer-events:none;transition:opacity .15s}
 iframe.show{opacity:1;pointer-events:auto}
-.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:14px}
-@media(max-width:640px){body{flex-direction:column-reverse}aside{width:auto;flex-direction:row;padding:8px}.logo,.foot{display:none}button{flex:1;text-align:center;padding:10px 4px;font-size:13px}button small{display:none}}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:14px;background:#161618;z-index:2}
+.load2{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;display:none;gap:8px;align-items:center;background:#1e293b;color:#cbd5e1;padding:8px 12px;border-radius:10px;font-size:12px}
+.load2 button{padding:6px 10px;border:1px solid #334155}
+@media(max-width:640px){body{flex-direction:column-reverse}aside,aside.mini{width:auto;flex-direction:row;padding:8px}.logo,.foot,#toggle{display:none}button{flex:1;text-align:center;padding:10px 4px;font-size:13px}button small{display:none}aside.mini button .t{display:inline}}
 </style></head><body>
-<aside><div class="logo">🦊 BlueFox <span>造价工具箱</span></div>
-<button id="b1" onclick="go(1)">同望造价工作台<small>100章公式 · 规范速查</small></button>
-<button id="b2" onclick="go(2)">累进费计算工具<small>费率表截图识别</small></button>
+<aside id="side"><div class="logo">🦊 BlueFox <span>造价工具箱</span></div>
+<button id="toggle" onclick="toggleSide()" title="收起/展开">⇤</button>
+<button id="b1" onclick="go(1)"><span class="t">同望造价工作台</span><small>100章公式 · 规范速查</small></button>
+<button id="b2" onclick="go(2)"><span class="t">累进费计算工具</span><small>费率表截图识别</small></button>
 <div class="foot">快捷键 1 / 2 切换<br>自动记住上次工具</div></aside>
 <main><div class="load" id="load">加载中…</div>
-<iframe id="f1" src="/wecost/" title="同望造价工作台"></iframe>
-<iframe id="f2" data-src="https://29809-agrha3qbfgtn2o3usaj5wogd2q.instabox.tech/" data-fallback="https://bluefox7392-leijin.go.altare.global/" title="累进费计算工具"></iframe></main>
+<iframe id="f1" src="/wecost/" title="同望造价工作台" allow="clipboard-read; clipboard-write"></iframe>
+<iframe id="f2" data-src="https://29809-agrha3qbfgtn2o3usaj5wogd2q.instabox.tech/" data-fallback="https://bluefox7392-leijin.go.altare.global/" title="累进费计算工具" allow="clipboard-read; clipboard-write"></iframe>
+<div class="load2" id="load2"><span id="load2t">累进费加载中…</span><button onclick="swap2()">切换备用线路</button><button onclick="open2()">新窗口打开</button></div></main>
 <script>
-var cur=localStorage.getItem('bf-tool')==='2'?2:1;
-function load2(){var f=document.getElementById('f2');if(f.src)return;f.src=f.dataset.src;setTimeout(function(){if(!f.dataset.ok)f.src=f.dataset.fallback;},8000);}
-document.getElementById('f2').onload=function(){this.dataset.ok=1;};
+var cur=localStorage.getItem('bf-tool')==='2'?2:1,side=document.getElementById('side');
+if(localStorage.getItem('bf-side')==='mini'){side.className='mini';document.getElementById('toggle').textContent='⇥';}
+function toggleSide(){var m=side.className!=='mini';side.className=m?'mini':'';document.getElementById('toggle').textContent=m?'⇥':'⇤';localStorage.setItem('bf-side',m?'mini':'full');}
+function load2(){var f=document.getElementById('f2');if(f.src)return;document.getElementById('load2').style.display='flex';f.src=f.dataset.src;}
+function swap2(){var f=document.getElementById('f2'),t=f.dataset.src;f.dataset.src=f.dataset.fallback;f.dataset.fallback=t;f.src=f.dataset.src;document.getElementById('load2t').textContent='已切换线路，加载中…';}
+function open2(){window.open(document.getElementById('f2').src||document.getElementById('f2').dataset.src,'_blank');}
+document.getElementById('f2').onload=function(){document.getElementById('load2t').textContent='累进费已加载，打不开可切换线路';setTimeout(function(){document.getElementById('load2').style.display='none';},4000);};
 function go(n){cur=n;if(n===2)load2();localStorage.setItem('bf-tool',n);
 document.getElementById('f1').className=n===1?'show':'';
 document.getElementById('f2').className=n===2?'show':'';
 document.getElementById('b1').className=n===1?'active':'';
-document.getElementById('b2').className=n===2?'active':'';}
-document.addEventListener('keydown',function(e){if(e.key==='1')go(1);if(e.key==='2')go(2);});
-document.getElementById('f1').onload=function(){document.getElementById('load').style.display='none';};
+document.getElementById('b2').className=n===2?'active':'';
+if(n===1){try{document.getElementById('f1').contentWindow.focus();}catch(e){}}}
+document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='1')go(1);if(e.key==='2')go(2);});
+document.getElementById('f1').onload=function(){document.getElementById('load').style.display='none';if(cur===1)go(1);};
 go(cur);
-setTimeout(load2,3000);
 </script></body></html>
