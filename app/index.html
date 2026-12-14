@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BlueFox 造价工具箱</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231d4ed8'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>B</text></svg>"><style>
+<title>BlueFox 造价工具箱</title><meta name="description" content="同望造价工作台与累进费计算工具：100章公式、规范速查、阶梯费率计算与截图识别。"><meta property="og:title" content="BlueFox 造价工具箱"><meta property="og:description" content="同望造价工作台 · 累进费计算工具"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231d4ed8'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>B</text></svg>"><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;display:flex;flex-direction:column;height:100dvh;background:#161618}
 header{height:46px;flex:none;background:#0f1a2e;color:#e2e8f0;display:flex;align-items:center;gap:16px;padding:0 14px;border-bottom:1px solid #1e293b}
 .logo{font-size:15px;font-weight:700;white-space:nowrap}.logo span{color:#60a5fa}
@@ -18,14 +18,12 @@ iframe.show{opacity:1;pointer-events:auto}
 <div class="seg"><button id="b1" onclick="go(1)">同望造价工作台</button><button id="b2" onclick="go(2)">累进费计算工具</button></div></header>
 <main><div class="load" id="load">加载中…</div>
 <iframe id="f1" src="/wecost/" title="同望造价工作台" allow="clipboard-read; clipboard-write"></iframe>
-<iframe id="f2" data-src="https://29809-agrha3qbfgtn2o3usaj5wogd2q.instabox.tech/" data-fallback="https://bluefox7392-leijin.go.altare.global/" title="累进费计算工具" allow="clipboard-read; clipboard-write"></iframe>
+<iframe id="f2" data-src="/leijin/" title="累进费计算工具" allow="clipboard-read; clipboard-write"></iframe>
 <div class="err" id="err">累进费计算工具暂时打不开<br><button onclick="retry2()">重试</button></div></main>
 <script>
-var cur=localStorage.getItem('bf-tool')==='2'?2:1,timer=null,tried=false;
-function load2(){var f=document.getElementById('f2');if(f.src)return;document.getElementById('load').style.display='flex';f.src=f.dataset.src;
-timer=setTimeout(function(){if(!f.dataset.ok&&!tried){tried=true;f.src=f.dataset.fallback;
-setTimeout(function(){if(!f.dataset.ok){document.getElementById('load').style.display='none';document.getElementById('err').style.display='block';}},6000);}},5000);}
-function retry2(){var f=document.getElementById('f2');document.getElementById('err').style.display='none';tried=false;f.dataset.ok='';f.src='';setTimeout(load2,50);}
+var cur=localStorage.getItem('bf-tool')==='2'?2:1,timer=null;
+function load2(){var f=document.getElementById('f2');if(f.src)return;document.getElementById('load').style.display='flex';f.src=f.dataset.src;timer=setTimeout(function(){if(!f.dataset.ok){document.getElementById('load').style.display='none';document.getElementById('err').style.display='block';}},8000);}
+function retry2(){var f=document.getElementById('f2');document.getElementById('err').style.display='none';f.dataset.ok='';f.src='';setTimeout(load2,50);}
 document.getElementById('f2').onload=function(){this.dataset.ok=1;clearTimeout(timer);document.getElementById('load').style.display='none';document.getElementById('err').style.display='none';};
 function go(n){cur=n;if(n===2)load2();else document.getElementById('load').style.display='none';localStorage.setItem('bf-tool',n);
 document.getElementById('f1').className=n===1?'show':'';
