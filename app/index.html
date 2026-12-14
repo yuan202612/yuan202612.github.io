@@ -19,10 +19,12 @@ iframe.show{opacity:1;pointer-events:auto}
 <div class="foot">快捷键 1 / 2 切换<br>自动记住上次工具</div></aside>
 <main><div class="load" id="load">加载中…</div>
 <iframe id="f1" src="/wecost/" title="同望造价工作台"></iframe>
-<iframe id="f2" data-src="https://bluefox7392-leijin.go.altare.global/" title="累进费计算工具"></iframe></main>
+<iframe id="f2" data-src="https://29809-agrha3qbfgtn2o3usaj5wogd2q.instabox.tech/" data-fallback="https://bluefox7392-leijin.go.altare.global/" title="累进费计算工具"></iframe></main>
 <script>
 var cur=localStorage.getItem('bf-tool')==='2'?2:1;
-function go(n){cur=n;if(n===2){var f=document.getElementById('f2');if(!f.src)f.src=f.dataset.src;}localStorage.setItem('bf-tool',n);
+function load2(){var f=document.getElementById('f2');if(f.src)return;f.src=f.dataset.src;setTimeout(function(){if(!f.dataset.ok)f.src=f.dataset.fallback;},8000);}
+document.getElementById('f2').onload=function(){this.dataset.ok=1;};
+function go(n){cur=n;if(n===2)load2();localStorage.setItem('bf-tool',n);
 document.getElementById('f1').className=n===1?'show':'';
 document.getElementById('f2').className=n===2?'show':'';
 document.getElementById('b1').className=n===1?'active':'';
@@ -30,5 +32,5 @@ document.getElementById('b2').className=n===2?'active':'';}
 document.addEventListener('keydown',function(e){if(e.key==='1')go(1);if(e.key==='2')go(2);});
 document.getElementById('f1').onload=function(){document.getElementById('load').style.display='none';};
 go(cur);
-setTimeout(function(){var f=document.getElementById('f2');if(!f.src)f.src=f.dataset.src;},3000);
+setTimeout(load2,3000);
 </script></body></html>
