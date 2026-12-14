@@ -1,25 +1,33 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BlueFox 造价工具箱</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;display:flex;height:100vh;background:#0f172a}
-aside{width:180px;flex:none;background:#111c33;color:#e2e8f0;display:flex;flex-direction:column;padding:14px 10px;gap:8px}
-.logo{font-size:18px;font-weight:700;padding:4px 8px 12px}.logo span{color:#60a5fa}
-button{border:0;background:transparent;color:#cbd5e1;text-align:left;padding:12px;border-radius:10px;font:inherit;cursor:pointer}
-button:hover{background:#1e293b}button.active{background:#2563eb;color:#fff}
-small{color:#94a3b8;padding:0 8px;line-height:1.6;margin-top:auto}
-main{flex:1;min-width:0;position:relative}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-iframe.hide{display:none}
-@media(max-width:640px){aside{width:64px}button{font-size:12px;padding:10px 4px;text-align:center}.logo{font-size:13px}small{display:none}}
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;display:flex;height:100dvh;background:#0b1220}
+aside{width:188px;flex:none;background:#0f1a2e;color:#e2e8f0;display:flex;flex-direction:column;padding:16px 12px;gap:8px;border-right:1px solid #1e293b}
+.logo{font-size:17px;font-weight:700;padding:2px 8px 14px}.logo span{color:#60a5fa}
+button{border:1px solid transparent;background:transparent;color:#cbd5e1;text-align:left;padding:12px;border-radius:10px;font:inherit;cursor:pointer;transition:.15s}
+button:hover{background:#16233c}button.active{background:#1d4ed8;color:#fff;border-color:#3b82f6}
+button small{display:block;color:#94a3b8;font-size:11px;margin-top:2px}button.active small{color:#bfdbfe}
+.foot{color:#64748b;padding:0 8px;line-height:1.7;margin-top:auto;font-size:11px}
+main{flex:1;min-width:0;position:relative;background:#0b1220}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .15s}
+iframe.show{opacity:1;pointer-events:auto}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:14px}
+@media(max-width:640px){body{flex-direction:column-reverse}aside{width:auto;flex-direction:row;padding:8px}.logo,.foot{display:none}button{flex:1;text-align:center;padding:10px 4px;font-size:13px}button small{display:none}}
 </style></head><body>
-<aside><div class="logo">🦊 BlueFox <span>工具箱</span></div>
-<button id="b1" class="active" onclick="go(1)">同望造价工作台</button>
-<button id="b2" onclick="go(2)">累进费计算工具</button>
-<small>左侧切换工具<br>累进费含截图识别</small></aside>
-<main><iframe id="f1" src="/wecost/" title="同望造价工作台"></iframe>
-<iframe id="f2" class="hide" src="https://bluefox7392-leijin.go.altare.global/" title="累进费计算工具"></iframe></main>
+<aside><div class="logo">🦊 BlueFox <span>造价工具箱</span></div>
+<button id="b1" onclick="go(1)">同望造价工作台<small>100章公式 · 规范速查</small></button>
+<button id="b2" onclick="go(2)">累进费计算工具<small>费率表截图识别</small></button>
+<div class="foot">快捷键 1 / 2 切换<br>自动记住上次工具</div></aside>
+<main><div class="load" id="load">加载中…</div>
+<iframe id="f1" src="/wecost/" title="同望造价工作台"></iframe>
+<iframe id="f2" src="https://bluefox7392-leijin.go.altare.global/" title="累进费计算工具"></iframe></main>
 <script>
-function go(n){
-document.getElementById('f1').className=n===1?'':'hide';
-document.getElementById('f2').className=n===2?'':'hide';
+var cur=localStorage.getItem('bf-tool')==='2'?2:1;
+function go(n){cur=n;localStorage.setItem('bf-tool',n);
+document.getElementById('f1').className=n===1?'show':'';
+document.getElementById('f2').className=n===2?'show':'';
 document.getElementById('b1').className=n===1?'active':'';
 document.getElementById('b2').className=n===2?'active':'';}
+document.addEventListener('keydown',function(e){if(e.key==='1')go(1);if(e.key==='2')go(2);});
+document.getElementById('f1').onload=function(){document.getElementById('load').style.display='none';};
+go(cur);
 </script></body></html>
