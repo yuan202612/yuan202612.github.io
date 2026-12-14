@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>累进费计算工具</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#fff; --line:#e3e8ef; --ink:#1f2937; --sub:#6b7280;
+    --blue:#2563eb; --blue-soft:#eff4ff; --red:#d92d20;
+    --shadow:0 1px 8px rgba(31,41,55,.06);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei UI","PingFang SC","Segoe UI",sans-serif;font-size:13px;line-height:1.45;}
+  .wrap{max-width:960px;margin:0 auto;padding:10px 14px 14px;}
+  header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  h1{font-size:20px;margin:0;color:#153e75;}
+  .badge{background:#fff3cd;color:#8a6100;font-size:11px;padding:1px 7px;border-radius:20px;border:1px solid #ffe08a;}
+  .lead{color:var(--sub);font-size:12px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    box-shadow:var(--shadow);padding:9px 13px;margin-bottom:9px;}
+  .card h2{font-size:14px;margin:0 0 7px;display:flex;align-items:center;gap:8px;}
+  .step{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--blue);
+    color:#fff;font-size:11px;align-items:center;justify-content:center;font-weight:700;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;}
+  .field{flex:1;min-width:180px;}
+  .field label{display:block;font-size:11px;color:var(--sub);margin-bottom:3px;}
+  .field input{width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:6px;
+    font-size:14px;font-family:inherit;outline:none;transition:border .15s;}
+  .field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft);}
+  .base{margin-top:7px;background:var(--blue-soft);border-radius:6px;padding:5px 10px;color:#1e40af;font-size:12px;}
+  .base b{font-size:17px;color:var(--red);font-variant-numeric:tabular-nums;}
+  .drop{border:1.5px dashed #b9c6da;border-radius:7px;padding:8px;text-align:center;
+    color:var(--sub);cursor:pointer;transition:.15s;background:#fafcff;font-size:12px;}
+  .drop:hover,.drop.over{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);}
+  .drop kbd{background:#eef2f7;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;
+    padding:0 5px;font-family:inherit;font-size:11px;}
+  .thumbs{margin-top:6px;display:none;}
+  .thumbs img{max-height:54px;max-width:100%;border:1px solid var(--line);border-radius:6px;display:block;}
+  .thumbs .bar{display:flex;align-items:center;gap:10px;margin-bottom:3px;font-size:11px;color:var(--sub);}
+  .link{color:var(--blue);cursor:pointer;text-decoration:underline;font-size:11px;}
+  .coef-row{display:flex;align-items:center;gap:9px;margin-top:7px;padding:5px 10px;
+    background:#fff8f7;border:1px solid #ffd3cf;border-radius:6px;flex-wrap:wrap;}
+  .coef-row label{font-size:12px;color:#7a271a;font-weight:600;}
+  .coef-row input{width:60px;padding:4px 8px;border:1px solid #ffbdb6;border-radius:5px;
+    font-size:13px;font-weight:700;color:#7a271a;text-align:center;font-family:inherit;}
+  .coef-row .hint{font-size:11px;color:#9a6a60;}
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;}
+  th{background:#f7f9fc;color:#374151;font-weight:600;}
+  td input{width:100%;border:1px solid transparent;background:transparent;text-align:center;
+    font-family:inherit;font-size:12px;padding:1px;border-radius:3px;}
+  td input:focus{border-color:var(--blue);background:#fff;outline:none;}
+  .rate-cell input{font-weight:700;color:#2563eb;}
+  .fixed-tag{font-size:10px;color:var(--sub);}
+  .calc-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:12px;}
+  .calc-meta .tip-inline{color:#9a6a60;font-size:11px;}
+  .calc-expr{color:var(--sub);font-size:11px;}
+  .total-box{background:#fff5f4;border:1px solid #ffd3cf;border-radius:7px;padding:6px 12px;
+    display:flex;justify-content:space-between;align-items:center;margin-top:7px;}
+  .total-box .lbl{color:#7a271a;font-size:12px;}
+  .total-box .amt{font-size:23px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums;}
+  .empty{color:#9aa4b2;text-align:center;padding:16px 8px;font-size:12px;}
+  .status{font-size:11px;color:var(--sub);margin-top:5px;min-height:15px;}
+  button{font-family:inherit;font-size:12px;border-radius:6px;padding:5px 11px;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:var(--ink);}
+  button:hover{border-color:var(--blue);color:var(--blue);}
+  .primary{margin-left:auto;background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700;padding:6px 18px;font-size:13px;}
+  .primary:hover{background:#1d4ed8;color:#fff;}
+  .ghost{font-size:11px;padding:4px 9px;}
+  .spin{display:inline-block;width:11px;height:11px;border:2px solid #cbd5e1;border-top-color:var(--blue);
+    border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:5px;}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .foot{text-align:center;color:#9aa4b2;font-size:11px;margin-top:8px;}
+  .scheme-name{color:var(--blue);font-weight:700;}
+  .ghost.switch{border-color:var(--blue);color:var(--blue);}
+  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:99;
+    align-items:center;justify-content:center;}
+  .modal.on{display:flex;}
+  .modal-box{background:#fff;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.2);
+    padding:16px 20px;max-width:520px;width:calc(100% - 32px);}
+  .modal-box h3{margin:0 0 4px;font-size:15px;color:#153e75;}
+  .modal-box p{margin:0 0 12px;font-size:12px;color:var(--sub);}
+  .scheme-list{display:flex;flex-direction:column;gap:7px;}
+  .scheme-opt{display:flex;align-items:center;justify-content:space-between;text-align:left;
+    padding:9px 12px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;}
+  .scheme-opt:hover{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);}
+  .scheme-opt b{color:#153e75;}
+  .scheme-opt span{font-size:11px;color:var(--sub);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>累进费计算工具</h1>
+    <span class="lead">粘贴两个金额 + 一张费率表截图 → 显示计算过程与总额</span>
+  </header>
+
+  <div class="card">
+    <h2><span class="step">1</span>填写金额（可直接粘贴）</h2>
+    <div class="row">
+      <div class="field">
+        <label>定额建安费（元）</label>
+        <input id="quota" type="text" inputmode="decimal" placeholder="例如 3000000" value="3000000">
+      </div>
+      <div class="field">
+        <label>专项费用（元）</label>
+        <input id="special" type="text" inputmode="decimal" placeholder="例如 500000" value="500000">
+      </div>
+    </div>
+    <div class="base">计算基数 ＝ 定额建安费 ＋ 专项费用 ＝ <b id="base">—</b> 元</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">2</span>粘贴费率表截图</h2>
+    <div class="drop" id="drop">按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴截图，或双击此处选择图片文件</div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="thumbs" id="thumbs">
+      <div class="bar"><span id="imgName">已粘贴截图</span><span class="link" id="clearImg">清除</span></div>
+      <img id="imgPreview" alt="费率表截图预览">
+    </div>
+    <div class="coef-row">
+      <label for="coef">调整系数</label>
+      <input id="coef" type="text" inputmode="decimal" value="1.00">
+      <span class="hint">默认 1.00；如需调整（如两阶段设计乘 0.8），填入后费率自动折算。</span>
+      <button class="primary" id="calcBtn">开始计算</button>
+    </div>
+    <div class="status" id="ocrStatus">提示：请粘贴单独的费率表图片（不要用整页截图）。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">3</span>计算过程与结果</h2>
+    <div id="resultBody"><div class="empty">粘贴费率表截图后自动识别，费率可在下方表格里直接修改并实时重算。</div></div>
+  </div>
+
+  <div class="foot">累进费计算工具 · 关闭命令行窗口即可退出</div>
+</div>
+
+<div class="modal" id="schemeModal">
+  <div class="modal-box">
+    <h3>这张表有多套费率标准</h3>
+    <p>请选择本次计算采用哪一套（可在结果区随时切换）：</p>
+    <div class="scheme-list" id="schemeList"></div>
+  </div>
+</div>
+
+<script>
+let tiers=[], details=[], totalFee=0, baseYuan=0, done=false, imageData=null, adjShown=false;
+let schemes=[], schemeName='';
+const $=id=>document.getElementById(id);
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+// 费率/百分数：固定 4 位小数，绝不丢精度（0.077 → 0.0770%，不能显示成 0.08%）
+const fmtPct=n=>{const v=+n||0;return (Math.round(v*10000)/10000).toFixed(4);};
+const num=v=>{const s=String(v).replace(/[,，\s]/g,'');return s===''||isNaN(+s)?null:+s;};
+// 档位列标出"万元"：50及以下 → 50万元及以下；50~100 → 50~100万元；500以上 → 500万元以上
+const wanLabel=s=>{
+  s=String(s??'');
+  if(/(及以下|以下|以内)$/.test(s))return s.replace(/(及以下|以下|以内)$/,'万元$1');
+  if(/以上$/.test(s))return s.replace(/以上$/,'万元以上');
+  return s+'万元';
+};
+
+function refreshBase(){
+  const a=num($('quota').value)||0,b=num($('special').value)||0;
+  $('base').textContent=fmt(a+b);
+}
+['quota','special'].forEach(id=>$(id).addEventListener('input',()=>{refreshBase();if(done)recalc();}));
+
+document.addEventListener('paste',e=>{
+  const items=e.clipboardData&&e.clipboardData.items;
+  if(items) for(const it of items){
+    if(it.type.indexOf('image')===0){
+      const f=it.getAsFile(),r=new FileReader();
+      r.onload=ev=>loadImage(ev.target.result,'粘贴的截图');
+      r.readAsDataURL(f); e.preventDefault(); return;
+    }
+  }
+  const txt=(e.clipboardData.getData('text')||'').trim();
+  if(txt&&/[\n\r]/.test(txt)){
+    const lines=txt.split(/[\n\r]+/).map(s=>s.trim()).filter(Boolean);
+    let q=null,s=null;
+    lines.forEach(ln=>{
+      const n=num((ln.match(/[\d,，.]+/g)||[]).pop());
+      if(/建安|定额/.test(ln)&&n!=null)q=n;
+      else if(/专项/.test(ln)&&n!=null)s=n;
+    });
+    if(q==null&&s==null&&lines.length>=2){q=num(lines[0]);s=num(lines[1]);}
+    if(q!=null)$('quota').value=q;
+    if(s!=null)$('special').value=s;
+    refreshBase(); if(done)recalc();
+  }
+});
+
+function loadImage(src,name){
+  imageData=src; $('imgPreview').src=src; $('imgName').textContent=name;
+  $('thumbs').style.display='block'; recognize(src);
+}
+// 单击不弹文件夹（方便单击后 Ctrl+V 粘贴）；双击才打开选文件
+$('drop').addEventListener('dblclick',()=>$('file').click());
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=ev=>loadImage(ev.target.result,f.name);r.readAsDataURL(f);
+});
+['dragover','dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{
+  e.preventDefault();$('drop').classList.toggle('over',ev==='dragover');
+}));
+$('drop').addEventListener('drop',e=>{
+  const f=e.dataTransfer.files[0];if(!f||f.type.indexOf('image')!==0)return;
+  const r=new FileReader();r.onload=ev=>loadImage(ev.target.result,f.name);r.readAsDataURL(f);
+});
+$('clearImg').addEventListener('click',()=>{
+  imageData=null;tiers=[];schemes=[];schemeName='';done=false;
+  $('thumbs').style.display='none';
+  $('ocrStatus').textContent='截图已清除。';
+  $('resultBody').innerHTML='<div class="empty">粘贴费率表截图后自动识别，费率可在下方表格里直接修改并实时重算。</div>';
+});
+
+function chooseScheme(){
+  // 多套费率时弹出选择；单套直接返回
+  return new Promise(resolve=>{
+    if(!schemes.length){resolve(null);return;}
+    if(schemes.length===1){resolve(schemes[0]);return;}
+    const list=$('schemeList');
+    list.innerHTML=schemes.map((s,i)=>
+      `<button class="scheme-opt" data-i="${i}"><b>${s.name}</b><span>${s.tiers.length} 档 · 点击采用</span></button>`).join('');
+    list.querySelectorAll('.scheme-opt').forEach(b=>b.addEventListener('click',()=>{
+      $('schemeModal').classList.remove('on');
+      resolve(schemes[+b.dataset.i]);
+    }));
+    $('schemeModal').classList.add('on');
+  });
+}
+
+async function recognize(src){
+  $('ocrStatus').innerHTML='<span class="spin"></span>正在识别费率表，请稍候…';
+  try{
+    const resp=await ocrFetch('/api/ocr',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({image:src})});
+    const data=await resp.json();
+    if(!resp.ok||data.error) throw new Error(data.error||'识别失败');
+    schemes=data.schemes&&data.schemes.length?data.schemes:(data.tiers?[{name:'费率',tiers:data.tiers}]:[]);
+    if(schemes.length&&schemes.some(s=>s.tiers.length)){
+      const picked=await chooseScheme();
+      if(!picked)return;
+      schemeName=picked.name;tiers=picked.tiers;
+      $('ocrStatus').textContent='已识别 '+schemes.length+' 套标准、当前「'+schemeName+'」'+tiers.length+' 档'+
+        (data.warnings?'（'+data.warnings+'）':'')+'，费率可在结果表中直接修改。';
+      render();
+    }else{
+      done=false;
+      $('ocrStatus').textContent='未读出费率档位，请换一张清晰的费率表图片重试。原始文本：'+(data.text||'').slice(0,120);
+    }
+  }catch(err){
+    $('ocrStatus').textContent='识别失败：'+err.message;
+  }
+}
+
+// 只算参与计算的档，并返回其在原 tiers 中的下标
+function calculate(baseYuan){
+  const coef=num($('coef').value)??1;
+  const baseWan=baseYuan/10000,out=[];let total=0;
+  tiers.forEach((t,idx)=>{
+    const lower=+t.lower||0,upper=(t.upper==null)?Infinity:+t.upper;
+    if(baseWan<=lower)return;
+    const taken=Math.min(baseWan,upper)-lower;
+    if(taken<=0)return;
+    let fee,expr,rateTxt;
+    if((t.fixed!=null)&&(t.rate==null)){
+      fee=+t.fixed;rateTxt='固定';expr='固定额 '+fmt(fee)+' 元';
+    }else{
+      const raw=+t.rate||0,rate=raw*coef;
+      fee=taken*10000*rate/100;
+      rateTxt=fmtPct(raw)+'%'+(coef!==1?('×'+coef+'='+fmtPct(rate)+'%'):'');
+      expr=fmt(taken*10000)+'元 × '+fmtPct(rate)+'%';
+    }
+    total+=fee;
+    out.push({idx,label:wanLabel(t.label),taken,rateTxt,fee,expr});
+  });
+  return {details:out,total,baseWan,coef};
+}
+
+function render(){
+  refreshBase();
+  const a=num($('quota').value)||0,b=num($('special').value)||0;
+  if(!tiers.length){
+    done=false;
+    $('resultBody').innerHTML='<div class="empty">请先粘贴费率表截图，识别后再计算。</div>';
+    return;
+  }
+  baseYuan=a+b;
+  const r=calculate(baseYuan);
+  details=r.details;totalFee=r.total;done=true;
+  adjShown=(r.coef!==1);
+
+  const rowsHtml=details.map(d=>{
+    const t=tiers[d.idx];
+    const isFixed=(t.fixed!=null)&&(t.rate==null);
+    const val=isFixed?t.fixed:t.rate;
+    const adjCell=adjShown?`<td class="cell-adj">${isFixed?'<span class="fixed-tag">固</span><div style="color:#2563eb;font-weight:600">'+(+t.fixed||0)+'</div>':('<span style="color:#d92d20;font-weight:600">'+fmtPct((+t.rate||0)*r.coef)+'</span>')}</td>`:'';
+    return `<tr>
+      <td>${d.label}</td>
+      <td class="cell-taken">${fmt(d.taken*10000)}</td>
+      <td class="rate-cell">${isFixed?'<span class="fixed-tag">固</span>':''}<input data-idx="${d.idx}" data-k="${isFixed?'fixed':'rate'}" value="${val??''}" title="可直接修改，自动重算"></td>
+      ${adjCell}
+      <td class="calc-expr cell-expr">${d.expr}</td>
+      <td class="cell-amt" style="font-weight:600">${fmt(d.fee)}</td></tr>`;
+  }).join('');
+
+  $('resultBody').innerHTML=
+    `<div class="calc-meta">
+      <div>计算基数：<b>${fmt(a+b)}</b> 元（${fmt(r.baseWan)} 万元）${r.coef!==1?('　调整系数：<b>'+r.coef+'</b>'):''}
+        ${schemeName?('　费率标准：<span class="scheme-name">'+schemeName+'</span>'):''}
+        ${schemes.length>1?'<button class="ghost switch" id="switchBtn">切换标准</button>':''}
+        <span class="tip-inline">　← 表中费率可直接改，改完自动重算</span></div>
+      <button class="ghost" id="copyBtn">复制计算书</button>
+    </div>
+    <table><thead><tr><th style="width:16%">取值部分</th><th style="width:13%">取值(元)</th>
+      <th style="width:9%">费率(%)</th>${adjShown?'<th style="width:9%;color:#d92d20">调整费率%</th>':''}
+      <th>计算式</th><th style="width:14%">金额(元)</th></tr></thead>
+    <tbody>${rowsHtml}</tbody></table>
+    <div class="total-box"><div class="lbl">合计费用</div><div class="amt" id="totalAmt">${fmt(r.total)} 元</div></div>`;
+  $('copyBtn').addEventListener('click',copyReport);
+  const sb=$('switchBtn');
+  if(sb)sb.addEventListener('click',async()=>{
+    const s=schemes.find(x=>x.name===schemeName);
+    if(s)tiers=s.tiers;  // 还原该标准的原始费率（放弃手改）
+    const picked=await chooseScheme();
+    if(picked){schemeName=picked.name;tiers=picked.tiers;
+      $('ocrStatus').textContent='已切换为「'+schemeName+'」'+tiers.length+' 档。';render();}
+  });
+}
+
+// 修改费率/系数后只更新计算单元格，不重建表格（保持输入焦点）
+function recalc(){
+  if(!done)return;
+  const coef=num($('coef').value)??1;
+  const baseWan=baseYuan/10000;
+  let total=0;
+  const trs=$('resultBody').querySelectorAll('tbody tr');
+  details.forEach((d,k)=>{
+    const t=tiers[d.idx];
+    d.taken=Math.min(baseWan,(t.upper==null)?Infinity:+t.upper)-(+t.lower||0);
+    let fee,expr,rateTxt;
+    if((t.fixed!=null)&&(t.rate==null)){
+      fee=+t.fixed;rateTxt='固定';expr='固定额 '+fmt(fee)+' 元';
+    }else{
+      const raw=+t.rate||0,rate=raw*coef;
+      fee=d.taken*10000*rate/100;
+      rateTxt=fmtPct(raw)+'%'+(coef!==1?('×'+coef+'='+fmtPct(rate)+'%'):'');
+      expr=fmt(d.taken*10000)+'元 × '+fmtPct(rate)+'%';
+    }
+    d.fee=fee;d.expr=expr;d.rateTxt=rateTxt;total+=fee;
+    if(trs[k]){
+      trs[k].querySelector('.cell-taken').textContent=fmt(d.taken*10000);
+      const adjCell=trs[k].querySelector('.cell-adj');
+      if(adjCell){
+        const isFixed=(t.fixed!=null)&&(t.rate==null);
+        adjCell.innerHTML=isFixed
+          ?('<span class="fixed-tag">固</span><div style="color:#2563eb;font-weight:600">'+(+t.fixed||0)+'</div>')
+          :('<span style="color:#d92d20;font-weight:600">'+fmtPct((+t.rate||0)*coef)+'</span>');
+      }
+      trs[k].querySelector('.cell-expr').textContent=expr;
+      trs[k].querySelector('.cell-amt').textContent=fmt(fee);
+    }
+  });
+  totalFee=total;
+  const ta=$('totalAmt');if(ta)ta.textContent=fmt(total)+' 元';
+}
+
+$('resultBody').addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.idx!=null){
+    const i=+el.dataset.idx,k=el.dataset.k,v=el.value.trim();
+    tiers[i][k]=(v===''?null:+v);
+    recalc();
+  }
+});
+$('coef').addEventListener('input',()=>{
+  if(!done)return;
+  const show=(num($('coef').value)??1)!==1;
+  if(show!==adjShown) render();  // 列的显示/隐藏变化 → 重建表格
+  else recalc();                 // 仅数值变化 → 局部更新
+});
+$('calcBtn').addEventListener('click',render);
+
+function copyReport(){
+  const coef=num($('coef').value)??1;
+  const lines=[`计算基数：${fmt(baseYuan)} 元（${fmt(baseYuan/10000)} 万元）${coef!==1?('　调整系数：'+coef):''}${schemeName?('　费率标准：'+schemeName):''}`,'',
+    '取值部分\t取值(元)\t费率\t金额(元)'];
+  details.forEach(d=>lines.push(`${d.label}\t${fmt(d.taken*10000)}\t${d.rateTxt}\t${fmt(d.fee)}`));
+  lines.push('','合计：'+fmt(totalFee)+' 元');
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>{$('copyBtn').textContent='已复制 ✓';});
+}
+refreshBase();
+</script>
+<script>async function ocrFetch(p,o){const hosts=['https://29809-agrha3qbfgtn2o3usaj5wogd2q.instabox.tech','https://bluefox7392-leijin.go.altare.global'];let e;for(const h of hosts){try{const r=await fetch(h+p,o);if(r.ok)return r;e=new Error('识别服务无响应');}catch(x){e=x;}}throw e||new Error('识别服务暂时不可用，可手动填表计算');}</script></body>
+</html>
