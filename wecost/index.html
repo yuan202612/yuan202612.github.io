@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>同望造价工作台 · WECOST</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232e74f6'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%23152c72'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='url(%23g)'/%3E%3Cpath d='M16 23l7.8 20L32 28.5 40.2 43 48 23' fill='none' stroke='%23fff' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='17.5' r='3.6' fill='%23f59e0b'/%3E%3C/svg%3E" />
 <style>
   /* ==========================================================================
      同望造价工作台 · 顺手双栏卡片骨架 + 精修细节（中性石墨深色 / 高清浅色 / tabular-nums）
@@ -997,11 +998,11 @@
   .mc-hist-val:hover { text-decoration: underline; }
 
 /* 方案1：清单末章动态选择器（紧凑苹果风胶囊） */
-.chap-picker{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 6px 0 8px;border-radius:7px;border:1px solid var(--border);background:var(--surface-2,var(--surface));font-size:11.5px;color:var(--muted);vertical-align:middle;}
+.chap-picker{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 6px 0 8px;border-radius:7px;border:1px solid var(--border);background:var(--card);font-size:11.5px;color:var(--muted);vertical-align:middle;}
 .chap-picker:focus-within{border-color:var(--accent);}
 .chap-lbl{color:var(--dim);font-weight:500;user-select:none;white-space:nowrap;}
 .chap-sel{border:none;background:transparent;color:var(--text);font-size:11.5px;font-weight:600;outline:none;cursor:pointer;padding:0 2px;font-family:inherit;}
-.chap-sel option{background:var(--surface);color:var(--text);}
+.chap-sel option{background:var(--panel);color:var(--text);}
 .chap-custom-wrap{display:inline-flex;align-items:center;gap:2px;margin-left:2px;padding-left:5px;border-left:1px solid var(--border);}
 .chap-custom-inp{width:46px;height:20px;border:none;background:transparent;color:var(--text);font-size:11.5px;font-weight:600;outline:none;text-align:right;font-family:inherit;}
 .chap-unit{color:var(--dim);font-size:11px;}
@@ -1119,7 +1120,7 @@
               <span id="itemCountLbl" style="font-weight:400;opacity:0.8;"></span>
             </div>
             <div class="sec-right">
-              <span class="chap-picker" title="设置本项目清单末章（2018公路范本默认700章，含房建/机电等可切800~1000章或自定义）"><span class="chap-lbl">清单</span><select id="maxChapSelect" class="chap-sel" onchange="onMaxChapSelect(this.value)"><option value="600">100~600章</option><option value="700" selected>100~700章</option><option value="800"><span class="dyn-chap-100">100~700章</span></option><option value="900">100~900章</option><option value="1000">100~1000章</option><option value="custom">自定义…</option></select><span id="maxChapCustomWrap" class="chap-custom-wrap" style="display:none;"><input id="maxChapCustomInput" class="chap-custom-inp" type="number" min="300" max="2000" step="100" placeholder="1100" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCustomMaxChap();}" onblur="applyCustomMaxChap()" /><span class="chap-unit">章</span></span></span><button type="button" id="btnDayworkOpt" class="btn-daywork-opt" onclick="toggleDayworkChip()" title="在下方各费用项的「基数含」中显示/隐藏「计日工」勾选项（顶部计日工填非0时也会自动显示）">计日工选项</button>
+              <span class="chap-picker" title="设置本项目清单末章（2018公路范本默认700章，含房建/机电等可切800~1000章或自定义）"><span class="chap-lbl">清单</span><select id="maxChapSelect" class="chap-sel" onchange="onMaxChapSelect(this.value)"><option value="600">100~600章</option><option value="700" selected>100~700章</option><option value="800">100~800章</option><option value="900">100~900章</option><option value="1000">100~1000章</option><option value="custom">自定义…</option></select><span id="maxChapCustomWrap" class="chap-custom-wrap" style="display:none;"><input id="maxChapCustomInput" class="chap-custom-inp" type="number" min="300" max="2000" step="100" placeholder="1100" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCustomMaxChap();}" onblur="applyCustomMaxChap()" /><span class="chap-unit">章</span></span></span><button type="button" id="btnDayworkOpt" class="btn-daywork-opt" onclick="toggleDayworkChip()" title="在下方各费用项的「基数含」中显示/隐藏「计日工」勾选项（顶部计日工填非0时也会自动显示）">计日工选项</button>
               <div class="add-wrap">
                 <button type="button" class="add-trigger" onclick="toggleAddMenu(event)">+ 添加费用</button>
                 <div class="add-pop" id="addPop">
@@ -1198,7 +1199,7 @@
         <!-- 算一遍核对视图 -->
         <div id="rpaneAudit" style="display:none;">
           <div class="audit-ctrl">
-            <div style="font-size:12.5px;color:var(--muted);">随便输一个你的项目工程造价（或同望行 2 的 100~800 章合计），帮你用上面的公式算一遍核对：</div>
+            <div style="font-size:12.5px;color:var(--muted);">随便输一个你的项目工程造价（或同望行 2 的 <span class="dyn-chap-100">100~700章</span>合计），帮你用上面的公式算一遍核对：</div>
             <div class="audit-ctrl-row">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <label style="font-size:12.5px;"><span class="dyn-chap-100">100~700章</span>合计 = <input type="number" id="simVal" step="100000" oninput="onSimInput()" /> 元</label>
@@ -2993,7 +2994,7 @@ function analyzeClauses(rawText) {
     // 总额包干约束句（如 "保险费总额100万，包括一切险和三者险"）
     if (!ratePct && !/(?:减去|扣除|减|-)/.test(lineNoNum)) {
       const mentioned = nonZljNames;
-      const cleanForAmt = lineNoNum.replace(/第?\s*(?:100|200|300|400|500|600|700|800)\s*章/g, '');
+      const cleanForAmt = lineNoNum.replace(/第?\s*(?:[1-9]00|1[0-9]00|2000)\s*章/g, '');
       const amtM = cleanForAmt.match(new RegExp(`(${cnNumPat})\\s*([万亿])?\\s*(?:元)?`));
       const isGroupSummary = mentioned.length >= 2
         || (/^(?:第?\s*100\s*章)?保险费(?:的)?(?:总额|合计|总计|包干|共|为|是)/.test(lineNoNum) && /(?:总额|合计|总计|包干|包括|包含|含)/.test(lineNoNum));
@@ -3757,12 +3758,12 @@ function renderRight(res, trackChanges, auditData = null) {
   const cycleBar = document.getElementById('cycleAlertBar');
   if (cycleBar) {
     const ci = res.cycleInfo || { hasCycle: false, isSingular: false, chains: [], reasons: [], breakItemName: '' };
-    if (ci.isSingular) {
+    if (onFormulas && ci.isSingular) {
       cycleBar.className = 'cycle-alert-bar error';
       cycleBar.style.display = 'flex';
       cycleBar.innerHTML = '<div class="ca-title">循环引用导致方程无解</div>'
         + '<div class="ca-note">请检查互含费用的费率之和是否 ≥ 100%，或包干差额是否出现矛盾。</div>';
-    } else if (ci.hasCycle) {
+    } else if (onFormulas && ci.hasCycle) {
       const chainsHtml = (ci.chains || []).map(c => `<div class="ca-chain">循环链：${escHtml(c)}</div>`).join('');
       const anchorNote = (!isLazy && ci.breakItemName)
         ? `<div class="ca-anchor">已自动以「${escHtml(ci.breakItemName)}」作为纯 {A} 破环基准项，其余项按无环顺序引用代号。</div>`
@@ -4705,10 +4706,24 @@ function toggleTheme() {
   }
 }
 async function copyText(text, label) {
-  try { await navigator.clipboard.writeText(text); showToast(`已复制「${label}」`); }
-  catch (_) {
-    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); document.body.removeChild(ta); showToast(`已复制「${label}」`);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      showToast(`已复制「${label}」`);
+      return;
+    }
+    throw new Error('clipboard unavailable');
+  } catch (_) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none;';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(ok ? `已复制「${label}」` : '复制失败，请手动选中公式复制');
   }
 }
 window.copyText = copyText;
