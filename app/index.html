@@ -21,17 +21,17 @@ iframe.show{opacity:1;pointer-events:auto}
 <iframe id="f2" data-src="/leijin/" title="累进费计算工具" allow="clipboard-read; clipboard-write"></iframe>
 <div class="err" id="err">累进费计算工具暂时打不开<br><button onclick="retry2()">重试</button></div></main>
 <script>
-var cur=localStorage.getItem('bf-tool')==='2'?2:1,timer=null;
-function load2(){var f=document.getElementById('f2');if(f.src)return;document.getElementById('load').style.display='flex';f.src=f.dataset.src;timer=setTimeout(function(){if(!f.dataset.ok){document.getElementById('load').style.display='none';document.getElementById('err').style.display='block';}},8000);}
-function retry2(){var f=document.getElementById('f2');document.getElementById('err').style.display='none';f.dataset.ok='';f.src='';setTimeout(load2,50);}
-document.getElementById('f2').onload=function(){this.dataset.ok=1;clearTimeout(timer);document.getElementById('load').style.display='none';document.getElementById('err').style.display='none';};
-function go(n){cur=n;if(n===2)load2();else document.getElementById('load').style.display='none';localStorage.setItem('bf-tool',n);
+var cur=localStorage.getItem('bf-tool')==='2'?2:1,timer=null,started2=false;
+function load2(){if(started2)return;started2=true;var f=document.getElementById('f2');if(f.src)return;if(cur===2)document.getElementById('load').style.display='flex';f.src=f.dataset.src;timer=setTimeout(function(){if(!f.dataset.ok){started2=false;if(cur===2){document.getElementById('load').style.display='none';document.getElementById('err').style.display='block';}}},8000);}
+function preload2(){if(window.requestIdleCallback)requestIdleCallback(load2,{timeout:3000});else setTimeout(load2,1500);}function retry2(){var f=document.getElementById('f2');document.getElementById('err').style.display='none';f.dataset.ok='';started2=false;f.removeAttribute('src');setTimeout(load2,50);}
+document.getElementById('f2').onload=function(){if(!started2)return;this.dataset.ok=1;clearTimeout(timer);document.getElementById('load').style.display='none';document.getElementById('err').style.display='none';};
+function go(n){cur=n;document.getElementById('load').style.display='none';if(n===2)load2();localStorage.setItem('bf-tool',n);
 document.getElementById('f1').className=n===1?'show':'';
 document.getElementById('f2').className=n===2?'show':'';
 document.getElementById('b1').className=n===1?'active':'';
 document.getElementById('b2').className=n===2?'active':'';
 if(n===1){try{document.getElementById('f1').contentWindow.focus();}catch(e){}}}
 document.addEventListener('keydown',function(e){if(!e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='1')go(1);if(e.key==='2')go(2);});
-document.getElementById('f1').onload=function(){if(cur===1){document.getElementById('load').style.display='none';go(1);}};
-go(cur);
+document.getElementById('f1').onload=function(){if(cur===1){document.getElementById('load').style.display='none';go(1);}preload2();};
+go(cur);setTimeout(preload2,2500);
 </script></body></html>

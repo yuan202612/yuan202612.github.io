@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>服务器状态</title><style>body{margin:0;font-family:sans-serif;background:#161618;color:#e2e8f0;padding:20px}h1{font-size:18px}.c{background:#1e293b;border-radius:12px;padding:14px;margin:10px 0;display:flex;justify-content:space-between}.ok{color:#4ade80}.bad{color:#f87171}small{color:#94a3b8}</style></head><body><h1>服务器状态 <small id="t"></small></h1><div id="list"></div><script>
+const items=[['工具箱 Netlify','https://bluefox7392.netlify.app/app/'],['同望工作台','https://bluefox7392.netlify.app/wecost/'],['累进费页面','https://bluefox7392.netlify.app/leijin/'],['InstaBox 后端','https://29809-agrha3qbfgtn2o3usaj5wogd2q.instabox.tech/'],['Altare 后端','https://bluefox7392-leijin.go.altare.global/'],['Uppcoder 备用','https://ug64zgc7-flask-leijinfei-test.apps-1.websson.cloud/']];
+async function check(){document.getElementById('t').textContent=new Date().toLocaleTimeString();const el=document.getElementById('list');el.innerHTML='';
+for(const [n,u] of items){const d=document.createElement('div');d.className='c';d.innerHTML='<span>'+n+'</span><span>检测中…</span>';el.appendChild(d);
+const s=Date.now();try{await fetch(u,{mode:'no-cors',cache:'no-store'});d.innerHTML='<span>'+n+'</span><span class="ok">正常 '+(Date.now()-s)+'ms</span>';}catch(e){d.innerHTML='<span>'+n+'</span><span class="bad">异常</span>';}}}
+check();setInterval(check,30000);
+</script></body></html>
