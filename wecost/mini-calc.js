@@ -250,7 +250,7 @@
                 <span class="mc-recon-val" onclick="window.copyText('${a0Str}','基础造价{A}')">${fmt2(ctx.valA0)}</span>
               </div>
               ${itemRows}
-              ${ctx.rE > 0 ? `<div class="mc-recon-row" style="color:var(--muted);"><span>暂列金额 E</span><span class="mc-recon-val" onclick="window.copyText('${eStr}','暂列金额E')">${fmt2(ctx.valE)}</span></div>` : ''}
+              ${ctx.valE > 0 ? `<div class="mc-recon-row" style="color:var(--muted);"><span>暂列金额 E</span><span class="mc-recon-val" onclick="window.copyText('${eStr}','暂列金额E')">${fmt2(ctx.valE)}</span></div>` : ''}
               <div class="mc-recon-row em">
                 <span>投标总报价 Total</span>
                 <span class="mc-recon-val" onclick="window.copyText('${totStr}','投标总报价')">${fmt2(ctx.valTotal)}</span>
@@ -268,8 +268,8 @@
           }).join('');
           let summaryLines = `
             <div style="border-top:1px dashed var(--border);margin-top:2px;padding-top:2px;font-weight:700;">= ${fmt2(ctx.valADisp)} 元 <span style="color:var(--muted);font-weight:400;">（汇总表第2行 A总）</span></div>`;
-          if (ctx.rE > 0 || ctx.valD > 0) {
-            summaryLines += `<div style="color:var(--muted);">→ 投标总报价 Total = ${fmt2(ctx.valTotal)} 元${ctx.rE > 0 ? `（含暂列金 ${fmt2(ctx.valE)}）` : ''}</div>`;
+          if (ctx.valE > 0 || ctx.valD > 0) {
+            summaryLines += `<div style="color:var(--muted);">→ 投标总报价 Total = ${fmt2(ctx.valTotal)} 元${ctx.valE > 0 ? `（含暂列金 ${fmt2(ctx.valE)}）` : ''}</div>`;
           }
           expBox.innerHTML = `
             ${negWarnHtml}

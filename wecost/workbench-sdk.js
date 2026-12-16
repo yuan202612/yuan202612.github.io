@@ -262,7 +262,7 @@
     // 仅在桌面协议或本地 HTTP 环境下静默探测 /plugins/manifest.json
     if (!/^https?:|^wecost:/i.test(global.location?.protocol || '')) return [];
     try {
-      const resp = await fetch('/plugins/manifest.json', { cache: 'no-store' });
+      const resp = await fetch('./plugins/manifest.json', { cache: 'no-store' });
       if (!resp.ok) return [];
       const data = await resp.json();
       const list = Array.isArray(data?.plugins) ? data.plugins : [];
