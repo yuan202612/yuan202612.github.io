@@ -1,0 +1,36 @@
+#wcOcr{border:1px solid var(--border-strong);border-radius:16px;background:var(--panel);color:var(--text);padding:0;width:min(1080px,96vw);max-width:96vw;max-height:94vh;box-shadow:var(--elev-shadow);font-size:13px}
+#wcOcr::backdrop{background:#0b1019a8}
+#wcOcr section{display:flex;flex-direction:column;max-height:92vh}
+#wcOcr header,#wcOcr footer,.ocrTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#wcOcr header,#wcOcr footer{padding:12px 16px}
+#wcOcr header{border-bottom:1px solid var(--border)}
+#wcOcr footer{border-top:1px solid var(--border)}
+#wcOcr strong{font-size:15px}
+#wcOcr [hidden]{display:none!important}
+.ocrGrow{flex:1}
+.ocrTools{margin:8px 0}
+.ocrTools small,#wcOcr small{color:var(--muted);line-height:1.6;font-size:12px}
+.ocrView{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px;min-height:0;overflow:auto}
+.ocrShot{position:relative;align-self:start;background:var(--bg);overflow:hidden;border-radius:6px}
+.ocrShot img{display:block;width:100%;height:auto}
+#ocrFocus{position:absolute;outline:2px solid var(--accent);background:#248fff24;pointer-events:none}
+.ocrPane{min-width:0;display:flex;flex-direction:column;gap:8px}
+.ocrPane textarea{min-height:160px;flex:1;resize:vertical;font:inherit;line-height:1.65}
+.ocrPane textarea,.ocrPane input,.ocrPane select{color:var(--text);background:var(--input);border:1px solid var(--border-strong);border-radius:7px;padding:8px;min-width:0;width:100%;font-size:13px}
+.ocrPane input{text-align:right;font-variant-numeric:tabular-nums}
+.ocrPane canvas{max-width:100%;max-height:96px;align-self:start;object-fit:contain}
+.ocrRow{border:1px solid var(--border);border-radius:9px;background:var(--card);padding:9px;display:grid;grid-template-columns:minmax(0,1fr) minmax(98px,40%);gap:6px}
+.ocrRow:focus-within{border-color:var(--accent)}
+.ocrRow button{cursor:pointer;color:var(--accent-text);text-align:left;background:none;border:0;overflow-wrap:anywhere}
+.ocrRow output,.ocrRow button{grid-column:1/-1;font-size:12px;line-height:1.5}
+.ocrRow output{font-variant-numeric:tabular-nums}
+.ocrWarn{color:var(--amber-text)!important}
+.ocrBad{color:var(--red-text)}
+.ocrOk{color:var(--green-text)}
+#ocrStatus{flex:1;min-width:180px;line-height:1.6;overflow-wrap:anywhere}
+#ocrPages{max-width:160px;background:var(--card);color:var(--text);font:inherit;border:1px solid var(--border);border-radius:6px;padding:4px}
+#ocrLines{display:flex;flex-direction:column;gap:7px}
+#ocrLines .btn{white-space:normal;text-align:left;line-height:1.55;height:auto;overflow-wrap:anywhere}
+.ocrDrop{outline:2px dashed var(--accent);outline-offset:-4px}
+@media(max-width:680px){.ocrView{grid-template-columns:1fr}.ocrShot{max-height:36vh;overflow:auto}}
+

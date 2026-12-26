@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" id="metaThemeColor" content="#141416" />
-<title>同望造价工作台 · WECOST</title>
+<title>同望造价工作台 v1.5 · WECOST</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232e74f6'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%23152c72'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='url(%23g)'/%3E%3Cpath d='M16 23l7.8 20L32 28.5 40.2 43 48 23' fill='none' stroke='%23fff' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='17.5' r='3.6' fill='%23f59e0b'/%3E%3C/svg%3E" />
 <script>try{if(localStorage.getItem('wecost100_theme')==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#eef1f5');}}catch(_){}</script>
 <style>
@@ -125,7 +125,7 @@
   }
   @keyframes wecost-modal-in {
     from { opacity: 0; transform: translateY(8px) scale(0.985); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 1; transform: none; }
   }
   @keyframes wecost-pop-in {
     from { opacity: 0; transform: translateY(-4px) scale(0.98); }
@@ -963,32 +963,34 @@
   /* ======================== 宽敞数学原理推演视窗（Read 模式 · 教科书级清晰排版） ======================== */
   .mp-mask {
     position: fixed; inset: 0; background: rgba(0, 0, 0, 0.56); backdrop-filter: blur(5px);
-    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 120;
+    display: none; align-items: center; justify-content: center; padding: 12px; z-index: 120;
   }
   .mp-mask.open { display: flex; animation: wecost-mask-in 150ms ease-out both; }
-  .mp-mask.open .mp-modal { animation: wecost-modal-in 190ms var(--ease-apple) both; }
+  .mp-mask.open .mp-modal { animation: wecost-modal-in 190ms var(--ease-apple) backwards; }
+  .mp-modal.cin-fs-active { animation: none !important; transform: none !important; }
   .mp-modal {
-    width: min(940px, 100%); height: min(88vh, 860px); height: min(88dvh, 860px);
+    width: min(1040px, 100%); height: min(94vh, 920px); height: min(94dvh, 920px);
     background: var(--panel); border: 1px solid var(--border-strong); border-radius: 14px;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
     display: flex; flex-direction: column; overflow: hidden;
     font-variant-numeric: tabular-nums;
   }
   .mp-head {
-    flex-shrink: 0; padding: 13px 20px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    flex-shrink: 0; padding: 9px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     background: var(--panel);
   }
   .mp-head-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .mp-title { font-size: 15.5px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
-  .mp-subtitle { font-size: 12px; color: var(--muted); }
-  .mp-head-r { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mp-title { font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .mp-subtitle { font-size: 11.5px; color: var(--muted); }
+  .mp-head-r { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
   /* 顶部常驻符号对照 + 实算造价条 */
   .mp-sticky {
-    flex-shrink: 0; padding: 8px 20px; border-bottom: 1px solid var(--border);
+    flex-shrink: 0; padding: 6px 18px; border-bottom: 1px solid var(--border);
     background: var(--card);
-    display: flex; flex-direction: column; gap: 6px;
+    display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+    gap: 5px 12px; flex-wrap: wrap;
   }
   .mp-legend { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
   .mp-leg-item {
@@ -1019,8 +1021,8 @@
 
   /* 滚动正文区 */
   .mp-body {
-    flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px 28px;
-    display: flex; flex-direction: column; gap: 26px;
+    flex: 1; min-height: 0; overflow-y: auto; padding: 10px 18px 24px;
+    display: flex; flex-direction: column; gap: 22px;
   }
   .mp-sec { display: flex; flex-direction: column; gap: 12px; }
   .mp-sec + .mp-sec { padding-top: 22px; border-top: 1px solid var(--border); }
@@ -1281,9 +1283,19 @@
   .mp-cin-stage {
     position: relative; width: 100%; aspect-ratio: 16 / 9;
     background: #070b14; cursor: pointer; user-select: none; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mp-cinema-shell:not(.cinema-fs) .mp-cin-stage {
+    aspect-ratio: auto;
+    height: min(calc((min(1040px, 100vw) - 36px) * 9 / 16), max(200px, calc(94vh - 256px)));
+    height: min(calc((min(1040px, 100vw) - 36px) * 9 / 16), max(200px, calc(94dvh - 256px)));
   }
   .mp-cin-canvas {
     display: block; width: 100%; height: 100%;
+  }
+  .mp-cinema-shell:not(.cinema-fs) .mp-cin-canvas {
+    width: auto; height: 100%; max-width: 100%; max-height: 100%;
+    aspect-ratio: 16 / 9;
   }
   .mp-cin-fs-btn {
     position: absolute; top: 12px; right: 14px; z-index: 6;
@@ -1310,13 +1322,13 @@
   }
   .mp-cin-center-fx.pop { animation: mpCinFxPop 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   .mp-cin-chrome {
-    display: flex; flex-direction: column; gap: 8px;
-    padding: 10px 14px 12px;
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 7px 12px 9px;
     background: linear-gradient(180deg, #0c1324 0%, #090e1c 100%);
     border-top: 1px solid rgba(148, 163, 184, 0.14);
   }
   .mp-cin-tl-wrap {
-    position: relative; height: 18px; display: flex; align-items: center;
+    position: relative; height: 15px; display: flex; align-items: center;
     cursor: pointer; touch-action: none;
   }
   .mp-cin-tl-track {
@@ -1354,10 +1366,10 @@
   }
   .mp-cin-left, .mp-cin-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .mp-cin-btn {
-    height: 28px; padding: 0 11px; border-radius: 7px;
+    height: 26px; padding: 0 9px; border-radius: 7px;
     border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(30, 41, 59, 0.72);
-    color: #e2e8f0; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
-    display: inline-flex; align-items: center; gap: 5px; transition: all 0.14s ease;
+    color: #e2e8f0; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 4px; transition: all 0.14s ease;
   }
   .mp-cin-btn:hover { background: rgba(51, 65, 85, 0.92); border-color: rgba(147, 197, 253, 0.45); color: #fff; }
   .mp-cin-btn.primary {
@@ -1412,13 +1424,13 @@
     margin-left: 2px; min-width: 92px;
   }
   .mp-cin-chapters {
-    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
-    padding-top: 2px;
+    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+    padding-top: 1px;
   }
   .mp-cin-chap {
-    height: 23px; padding: 0 9px; border-radius: 99px;
+    height: 21px; padding: 0 8px; border-radius: 99px;
     border: 1px solid rgba(148, 163, 184, 0.2); background: rgba(15, 23, 42, 0.72);
-    color: #94a3b8; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit;
+    color: #94a3b8; font-size: 10.5px; font-weight: 600; cursor: pointer; font-family: inherit;
     transition: all 0.16s ease;
   }
   .mp-cin-chap:hover { border-color: rgba(96, 165, 250, 0.5); color: #f1f5f9; }
@@ -1803,18 +1815,22 @@
   }
   .zlj-tip code { font-family: var(--font-mono); color: var(--muted); font-weight: 600; }
 
-  /* 底部极简 1 行核对条（含右下角精确分数选项，缓解顶栏拥挤） */
+  /* 底部极简 1 行核对条（左对齐排布，避开网页版右下角悬浮站点标识） */
   .foot-bar {
     height: 40px; flex-shrink: 0; padding: 0 14px;
     border-top: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: flex; align-items: center; justify-content: flex-start; gap: 10px;
     font-size: 12px; color: var(--muted);
   }
   .foot-left {
     display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;
+    overflow: hidden; white-space: nowrap;
+  }
+  .foot-metrics {
+    display: inline-flex; align-items: center; min-width: 0;
     overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer;
   }
-  .foot-left:hover .foot-ok { opacity: 0.85; }
+  .foot-metrics:hover .foot-ok { opacity: 0.85; }
   .foot-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .foot-frac-btn {
     height: 24px; padding: 0 9px; border-radius: 6px;
@@ -1889,6 +1905,57 @@
   .guide-step h4 { font-size: 13.5px; margin-bottom: 3px; }
   .guide-step p { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
   .guide-step code { font-family: var(--font-mono); color: var(--text); }
+
+  /* 更新日志时间线弹窗 */
+  .cl-modal { width: min(680px, 100%); max-height: 86vh; }
+  .cl-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .cl-head-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cl-ver-now {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 99px;
+    background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-text);
+  }
+  .cl-timeline { display: flex; flex-direction: column; gap: 0; }
+  .cl-release { position: relative; padding: 2px 0 18px 20px; border-left: 1.5px solid var(--border-strong); margin-left: 6px; }
+  .cl-release:last-child { padding-bottom: 2px; border-left-color: transparent; }
+  .cl-release::before {
+    content: ''; position: absolute; left: -5.5px; top: 5px;
+    width: 9px; height: 9px; border-radius: 99px;
+    background: var(--panel); border: 2px solid var(--border-strong);
+  }
+  .cl-release.is-latest::before {
+    background: var(--accent); border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .cl-rel-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .cl-rel-ver { font-family: var(--font-mono); font-size: 14px; font-weight: 800; color: var(--text); }
+  .cl-rel-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .cl-rel-badge {
+    font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 99px;
+    background: var(--green-soft); border: 1px solid var(--green-border); color: var(--green-text);
+  }
+  .cl-rel-date { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--dim); }
+  .cl-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .cl-item { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 1.58; color: var(--muted); }
+  .cl-item b { color: var(--text); font-weight: 600; }
+  .cl-item code { font-family: var(--font-mono); font-size: 11.5px; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+  .cl-tag {
+    flex-shrink: 0; margin-top: 2px; min-width: 36px; text-align: center;
+    font-size: 10.5px; font-weight: 700; padding: 1px 5px; border-radius: 5px; line-height: 1.45;
+  }
+  .cl-tag.add { background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border); }
+  .cl-tag.fix { background: var(--amber-soft); color: var(--amber-text); border: 1px solid var(--amber-border); }
+  .cl-tag.opt { background: var(--green-soft); color: var(--green-text); border: 1px solid var(--green-border); }
+  .cl-foot-link {
+    background: none; border: none; padding: 0; cursor: pointer;
+    font-family: inherit; font-size: 12px; font-weight: 600; color: var(--accent-text);
+  }
+  .cl-foot-link:hover { text-decoration: underline; }
+  .cl-new-dot {
+    position: absolute; top: 7px; right: 11px;
+    width: 6px; height: 6px; border-radius: 99px; background: var(--accent);
+    pointer-events: none;
+  }
 
   .toast {
     position: fixed; right: 20px; bottom: 48px; background: var(--text); color: var(--bg);
@@ -2170,7 +2237,7 @@
     .out-formula-line { flex-wrap: wrap; }
     .formula-code { flex: 1 1 100%; font-size: 13px; padding: 8px 10px; }
     .foot-bar { height: auto; min-height: 40px; padding: 7px 10px; flex-wrap: wrap; gap: 6px; }
-    .foot-left { white-space: normal; overflow: visible; }
+    .foot-left { white-space: normal; overflow: visible; flex-wrap: wrap; }
     .toast {
       right: 12px; left: 12px; text-align: center;
       bottom: calc(74px + env(safe-area-inset-bottom));
@@ -2193,7 +2260,8 @@
     .boq-scroll { padding: 10px 10px 16px; }
     .boq-search { width: 100%; }
   }
-</style></head>
+</style><link rel="stylesheet" href="./ocr.css">
+</head>
 <body>
 <div class="app">
   <!-- 左侧极简工作台导航条 -->
@@ -2226,6 +2294,11 @@
       <button type="button" class="rail-btn" onclick="openHelp()" title="新手使用指南">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         <span>指南</span>
+      </button>
+      <button type="button" class="rail-btn" id="navChangelog" style="position:relative;" onclick="openChangelog()" title="查看版本更新日志 (v1.5)">
+        <svg viewBox="0 0 24 24"><path d="M12 8v4l2.5 2.5"/><circle cx="12" cy="12" r="9"/></svg>
+        <span>日志</span>
+        <span class="cl-new-dot" id="clNewDot" aria-hidden="true"></span>
       </button>
       <button type="button" class="rail-btn" id="btnTheme" onclick="toggleTheme()" title="切换深浅色外观">
         <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
@@ -2263,7 +2336,7 @@
         </div>
         <div style="display:flex;align-items:center;gap:5px;">
           <button class="btn btn-sm btn-ghost" id="btnUndo" onclick="undoFormulaEdit()" disabled title="撤回上一步修改 (Ctrl+Z)" style="opacity:0.4;">撤回</button>
-          <button class="btn btn-sm btn-accent-outline" id="btnToggleNlp" onclick="toggleNlpView()">粘贴招标文字</button>
+          <button class="btn btn-sm btn-accent-outline" id="btnToggleNlp" onclick="toggleNlpView()">招标文字 / 截图</button>
         </div>
       </div>
 
@@ -2327,8 +2400,8 @@
         <!-- 粘贴文字识别视图 -->
         <div id="paneText" style="display:none;">
           <div class="nlp-intro">
-            <span>复制 Word / PDF / 表格里的第 100 章招标条款直接粘贴（支持断行、表格、中文比例、逗号连写与“除…外”）：</span>
-            <button type="button" class="btn btn-xs btn-accent-outline" onclick="pasteFromClipboardToNlp()" title="读取系统剪贴板文字并立刻预览识别结果">一键粘贴识别</button>
+<span>粘贴招标文字或截图，校对后生成公式。</span>
+            <button type="button" class="btn btn-xs btn-accent-outline" onclick="pasteFromClipboardToNlp()" title="读取系统剪贴板文字并立刻预览识别结果">粘贴文字</button>
           </div>
           <div class="nlp-samples">
             <span>示例：</span>
@@ -2423,10 +2496,10 @@
         </div>
       </div>
 
-      <!-- 底部 1 行安心核对条（右下角放精确分数选项，顶栏更舒展） -->
+      <!-- 底部 1 行安心核对条（统一靠左排布，避开网页版右下角悬浮标识遮挡精确分数开关） -->
       <div class="foot-bar">
-        <div class="foot-left" id="footMetrics" onclick="switchRight(state.rightTab === 'audit' ? 'formulas' : 'audit')" title="点击切换金额核对视图"></div>
-        <div class="foot-right">
+        <div class="foot-left">
+          <span class="foot-metrics" id="footMetrics" onclick="switchRight(state.rightTab === 'audit' ? 'formulas' : 'audit')" title="点击切换金额核对视图"></span>
           <button type="button" class="foot-frac-btn" id="btnExactFrac" onclick="event.stopPropagation(); toggleExactFraction()" title="精确分数模式：开启后输出最简纯整数分式（零小数截断），避免极大造价或复杂多环产生舍入误差">精确分数</button>
           <span class="foot-link" id="footLink" onclick="switchRight(state.rightTab === 'audit' ? 'formulas' : 'audit')">点此核对金额 →</span>
         </div>
@@ -2494,7 +2567,7 @@
       <div class="guide-num">1</div>
       <div>
         <h4>100 章公式助手（左侧第 1 个图标）</h4>
-        <p>选一个经典案例或直接点 <b>「粘贴招标文字」</b> 自动填好费用项和费率；右侧默认 <b>「免代号」</b>，逐行点复制粘进同望第 100 章「计算公式」列即可，误差严格为 <code>0.00 元</code>；也可切到 <b>「用代号」</b> 模式并在同望代号列填好对应字母。</p>
+        <p>选一个经典案例或直接点 <b>「招标文字 / 截图」</b> 自动填好费用项和费率；右侧默认 <b>「免代号」</b>，逐行点复制粘进同望第 100 章「计算公式」列即可，误差严格为 <code>0.00 元</code>；也可切到 <b>「用代号」</b> 模式并在同望代号列填好对应字母。</p>
       </div>
     </div>
     <div class="guide-step">
@@ -2511,9 +2584,24 @@
         <p>任意页面按 <code>F2</code> 或点左下角计算器图标呼出，支持直接粘贴含 <code>{A}</code> 的同望公式，实时拆解并可手动修改 <code>{A}</code> 数值进行项目实操验算。</p>
       </div>
     </div>
-    <div style="text-align:right;margin-top:14px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;">
+      <button type="button" class="cl-foot-link" onclick="closeHelp(); openChangelog();">查看更新日志 (v1.5) →</button>
       <button class="btn btn-solid" onclick="closeHelp()">明白了，开始使用</button>
     </div>
+  </div>
+</div>
+
+<!-- 版本更新日志弹窗 -->
+<div class="modal-mask" id="changelogModal" onclick="if(event.target===this) closeChangelog()">
+  <div class="modal cl-modal" role="dialog" aria-modal="true" aria-labelledby="changelogTitle">
+    <div class="cl-head">
+      <div class="cl-head-l">
+        <h2 id="changelogTitle" style="font-size:16px;">更新日志</h2>
+        <span class="cl-ver-now" id="clCurrentVer">v1.5</span>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="closeChangelog()">关闭</button>
+    </div>
+    <div class="cl-timeline" id="changelogTimeline"></div>
   </div>
 </div>
 
@@ -7281,9 +7369,9 @@ function syncNlpView(animate = false) {
   pm.style.display = state.showNlp ? 'none' : 'block';
   pt.style.display = state.showNlp ? 'block' : 'none';
   if (animate) triggerPaneSwitchAnim(state.showNlp ? pt : pm);
-  document.getElementById('leftStepHeading').textContent = state.showNlp ? '粘贴招标文字' : '计费条件';
+  document.getElementById('leftStepHeading').textContent = state.showNlp ? '招标文字 / 截图' : '计费条件';
   const tBtn = document.getElementById('btnToggleNlp');
-  tBtn.textContent = state.showNlp ? '← 返回列表' : '粘贴招标文字';
+  tBtn.textContent = state.showNlp ? '← 返回列表' : '招标文字 / 截图';
   tBtn.classList.toggle('btn-soft', state.showNlp);
   tBtn.classList.toggle('btn-accent-outline', !state.showNlp);
   const bn = document.getElementById('nlpSuccessBanner');
@@ -7486,7 +7574,7 @@ function renderLeft(res = null) {
         <div class="empty-state-desc">可点击下方添加费用、粘贴招标条款自动识别，或按 Ctrl+Z 撤回删除。</div>
         <div class="empty-state-acts">
           <button type="button" class="btn btn-sm btn-solid" onclick="addItem('formula')">+ 添加比例费用</button>
-          <button type="button" class="btn btn-sm btn-accent-outline" onclick="toggleNlpView()">粘贴招标文字</button>
+          <button type="button" class="btn btn-sm btn-accent-outline" onclick="toggleNlpView()">招标文字 / 截图</button>
           ${undoStack.length > 0 ? `<button type="button" class="btn btn-sm" onclick="undoFormulaEdit()">撤回上一步</button>` : ''}
         </div>
       </div>`;
@@ -9150,7 +9238,9 @@ const mpCinema = (() => {
     if (rightText) {
       ctx.font = '600 13.5px "JetBrains Mono","Microsoft YaHei",sans-serif';
       const rw = ctx.measureText(rightText).width;
-      roundRectPath(ctx, CW - rw - 168, 22, rw + 22, 28, 14);
+      const rightEdgePad = st.fullscreen ? 142 : 24;
+      const bx = CW - rightEdgePad - (rw + 22);
+      roundRectPath(ctx, bx, 22, rw + 22, 28, 14);
       ctx.fillStyle = 'rgba(15, 23, 42, 0.62)';
       ctx.fill();
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
@@ -9158,7 +9248,7 @@ const mpCinema = (() => {
       ctx.stroke();
       ctx.fillStyle = '#cbd5e1';
       ctx.textAlign = 'center';
-      ctx.fillText(rightText, CW - rw / 2 - 157, 36.5);
+      ctx.fillText(rightText, bx + (rw + 22) / 2, 36.5);
     }
     ctx.restore();
   }
@@ -11207,39 +11297,9 @@ const mpCinema = (() => {
                 amtProg: isNewFin ? subProg(mp2, 0.14, 0.78) : 1
               };
             });
-            const meta = drawEquationSystemBoard(ctx, finAnim, { braceColor: '#34d399', topY: 112, botY: 588 });
+            const meta = drawEquationSystemBoard(ctx, finAnim, { braceColor: '#34d399', topY: 84, botY: 590 });
             const mT = meta.get('T');
             if (mT && mp2 < 0.45) drawSparkBurst(ctx, mT.eqLeftX + 200, mT.cy, subProg(mp2, 0, 0.45), '#34d399');
-
-            // 顶部居中翡翠验收印章 + 细腻金色礼花微光
-            const sealP = easeOutBack(subProg(mp2, 0.3, 0.68));
-            if (sealP > 0.01) {
-              ctx.save();
-              ctx.translate(CW / 2, 68);
-              ctx.scale(sealP, sealP);
-              const sTxt = '✓ 循环彻底破除  ·  代入同望反向验算误差 0.00 元';
-              ctx.font = '800 17px "Microsoft YaHei",sans-serif';
-              const sw = ctx.measureText(sTxt).width + 42;
-              roundRectPath(ctx, -sw / 2, -20, sw, 40, 20);
-              ctx.fillStyle = 'rgba(6, 78, 59, 0.94)';
-              ctx.fill();
-              ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.8; ctx.stroke();
-              drawGlassTopSheen(ctx, -sw / 2, -20, sw, 40, 20);
-              ctx.fillStyle = '#d1fae5';
-              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-              ctx.fillText(sTxt, 0, 1);
-              // 印章周边轻微闪烁的星点
-              for (let si = 0; si < 8; si++) {
-                const sx = (si < 4 ? -1 : 1) * (sw / 2 + 16 + (si % 4) * 18);
-                const sy = Math.sin(gt * 3.2 + si * 1.4) * 10;
-                const al = 0.35 + 0.45 * Math.abs(Math.sin(gt * 2.5 + si));
-                ctx.fillStyle = si % 2 === 0 ? `rgba(251,191,36,${al.toFixed(2)})` : `rgba(52,211,153,${al.toFixed(2)})`;
-                ctx.beginPath();
-                ctx.arc(sx, sy, 2.2, 0, Math.PI * 2);
-                ctx.fill();
-              }
-              ctx.restore();
-            }
           }
         }
       });
@@ -11748,11 +11808,15 @@ const mpCinema = (() => {
     if (!shell) return;
     st.fullscreen = forceState !== undefined ? !!forceState : !st.fullscreen;
     shell.classList.toggle('cinema-fs', st.fullscreen);
+    document.getElementById('mathPrincipleBox')?.classList.toggle('cin-fs-active', st.fullscreen);
+    const stage = shell.querySelector('.mp-cin-stage');
+    if (stage && st.fullscreen) stage.style.height = '';
     const fsBtn = document.getElementById('mpCinFsBtn');
     const fsBtn2 = document.getElementById('mpCinFsBtn2');
     const txt = st.fullscreen ? '✕ 退出全屏' : '⛶ 全屏剧场';
     if (fsBtn) fsBtn.textContent = txt;
     if (fsBtn2) fsBtn2.textContent = txt;
+    if (!st.fullscreen) fitStage();
     renderFrame();
   }
 
@@ -11813,9 +11877,9 @@ const mpCinema = (() => {
     ).join('');
 
     return `
-      <section class="mp-sec" style="gap:8px;">
+      <section class="mp-sec" style="gap:6px;">
         <div class="mp-sec-head">
-          <div class="mp-sec-title"><span class="mp-sec-num">🎬</span><span>科普动画短片 · 一眼看懂破环全过程（支持拖拽进度条 / 全屏观看）</span></div>
+          <div class="mp-sec-title" style="font-size:13.5px;"><span class="mp-sec-num">🎬</span><span>科普动画短片 · 一眼看懂破环全过程（支持拖拽进度条 / 全屏观看）</span></div>
         </div>
         <div class="mp-cinema-shell" id="mpCinemaShell">
           <div class="mp-cin-stage" onclick="mpCinema.togglePlay(true)" title="点击画面播放/暂停 · 空格播放 · 左右方向键快进/退">
@@ -11867,6 +11931,26 @@ const mpCinema = (() => {
       </section>`;
   }
 
+  let fitRo = null;
+  let fitResizeHandler = null;
+  function fitStage() {
+    const bodyEl = document.getElementById('mpModalBody');
+    const shell = document.getElementById('mpCinemaShell');
+    if (!bodyEl || !shell || st.fullscreen) return;
+    const stage = shell.querySelector('.mp-cin-stage');
+    const chrome = shell.querySelector('.mp-cin-chrome');
+    const secHead = shell.closest('.mp-sec')?.querySelector('.mp-sec-head');
+    if (!stage) return;
+    const cs = getComputedStyle(bodyEl);
+    const padTop = parseFloat(cs.paddingTop) || 0;
+    const headH = secHead ? (secHead.getBoundingClientRect().height + 6) : 0;
+    const chromeH = chrome ? chrome.getBoundingClientRect().height : 92;
+    const availH = Math.floor(bodyEl.clientHeight - padTop - headH - chromeH - 8);
+    const naturalH = Math.floor((stage.clientWidth || shell.clientWidth || 960) * 9 / 16);
+    const targetH = Math.max(180, Math.min(naturalH, availH));
+    stage.style.height = targetH + 'px';
+  }
+
   function mount(autoPlay = true) {
     const canvas = document.getElementById('mpCinemaCanvas');
     if (!canvas || !st.acts.length) return;
@@ -11876,6 +11960,17 @@ const mpCinema = (() => {
     st.canvas = canvas;
     st.ctx = canvas.getContext('2d');
     bindTimelineEvents();
+    fitStage();
+    requestAnimationFrame(() => { fitStage(); });
+    const bodyEl = document.getElementById('mpModalBody');
+    if (bodyEl && typeof ResizeObserver === 'function') {
+      if (fitRo) fitRo.disconnect();
+      fitRo = new ResizeObserver(() => fitStage());
+      fitRo.observe(bodyEl);
+    }
+    if (fitResizeHandler) window.removeEventListener('resize', fitResizeHandler);
+    fitResizeHandler = () => fitStage();
+    window.addEventListener('resize', fitResizeHandler);
     renderFrame();
     if (autoPlay) play(false);
   }
@@ -11884,9 +11979,12 @@ const mpCinema = (() => {
     if (st.exporting) cancelExport();
     st.playing = false;
     if (st.rafId) { cancelAnimationFrame(st.rafId); st.rafId = null; }
+    if (fitRo) { fitRo.disconnect(); fitRo = null; }
+    if (fitResizeHandler) { window.removeEventListener('resize', fitResizeHandler); fitResizeHandler = null; }
     if (st.fullscreen) {
       st.fullscreen = false;
       document.getElementById('mpCinemaShell')?.classList.remove('cinema-fs');
+      document.getElementById('mathPrincipleBox')?.classList.remove('cin-fs-active');
     }
     st.canvas = null;
     st.ctx = null;
@@ -11900,7 +11998,7 @@ const mpCinema = (() => {
   }
 
   return {
-    buildPlayerHtml, mount, destroy,
+    buildPlayerHtml, mount, destroy, fitStage,
     play, pause, togglePlay, restart, seek, seekChapter,
     cycleSpeed, toggleSubtitles, toggleFullscreen, exportVideo, cancelExport, stepChapter, togglePauseAtEnd, setHoverSym,
     getState: () => ({
@@ -12592,6 +12690,7 @@ function renderMathPrincipleModal(preserveInputFocus = false) {
   }
 
   body.innerHTML = cinemaHtml + sec1Html + sec2Html + sec3Html + sec4Html;
+  if (!preserveInputFocus && !mathModalState.focusItemId) body.scrollTop = 0;
   for (const gm of cycleGroupsMeta) {
     if (gm.pinned >= 0) selectCycleLoop(gm.idx, gm.pinned, true);
   }
@@ -12677,7 +12776,7 @@ function renderRight(res, trackChanges, auditData = null) {
       resultListEl.innerHTML = `
         <div class="empty-state-box">
           <div class="empty-state-title">暂无可生成的公式</div>
-          <div class="empty-state-desc">在左侧点击「+ 添加费用」、切换顶部经典案例，或使用「粘贴招标文字」即可实时生成同望公式。</div>
+          <div class="empty-state-desc">在左侧点击「+ 添加费用」、切换顶部经典案例，或使用「招标文字 / 截图」即可实时生成同望公式。</div>
         </div>`;
     }
     return;
@@ -14034,6 +14133,92 @@ function copyAllFormulas() {
 function openHelp() { document.getElementById('helpModal').classList.add('open'); }
 function closeHelp() { document.getElementById('helpModal').classList.remove('open'); }
 
+const APP_VERSION = 'v1.5';
+const CL_SEEN_KEY = 'wecost_seen_changelog_ver';
+const CHANGELOG_ITEMS = [
+  { ver: 'v1.5', date: '2026-12-26', title: '截图识别与金额核对', latest: true, items: [
+    {t:'add',html:'在「招标文字 / 截图」中粘贴或拖入图片，核对识别结果后追加条款。'},
+    {t:'add',html:'在「核对金额」中选择「截图验算」，可调整费用匹配、查看截图原文并复核金额。'}
+  ] },
+  {
+    ver: 'v1.3',
+    date: '2026-12-22',
+    title: '父子层级与体验精修版',
+    latest: false,
+    items: [
+      { t: 'add', html: '新增 <b>父项总额（含子项）</b> 两层结构：支持一键生成「公式子项 + 余额子项」、折叠/展开子项及 <code>↗</code> 移出父项。' },
+      { t: 'add', html: '右侧公式新增 <b>负值风险自动提醒</b>（<code>⚠ 算得负值</code>），提示被减子项之和超出父项总额。' },
+      { t: 'add', html: '新增内置 <b>更新日志</b> 弹窗（左侧栏「日志」按钮直达，与 <code>CHANGELOG.md</code> 同步维护）。' },
+      { t: 'fix', html: '修复父子层级 16 项问题：引入全局层级守卫自动归组、分层编号（<code>1 / 1.1 / 1.2</code>）与连续树形连线、整组原子移动、禁止三层嵌套、消除父项基数芯片重复、评标安全费防双计、用代号模式绝不误引父项、差额子项误显「包干总额 0 元」及单步撤回/快照恢复等。' },
+      { t: 'opt', html: '优化 <b>科普动画短片</b>：移除大结局顶部重叠的绿色印章，对齐右上角试算造价徽标；新增画布高度自适应，打开弹窗即可 <b>一屏完整显示</b>（无需上下滚动）；修复全屏剧场模式左右边缘裁切问题。' },
+      { t: 'opt', html: '底部核对条的 <b>精确分数</b> 与 <b>核对金额 →</b> 改为统一靠左排布，彻底避开网页版右下角 <code>Powered by Netlify</code> 悬浮徽标遮挡。' }
+    ]
+  },
+  {
+    ver: 'v1.2',
+    date: '2026-12-15',
+    title: '数学原理推演与极速版',
+    items: [
+      { t: 'add', html: '全新「公式数学原理与推导」视窗 + <b>16:9 科普动画短片</b>（支持拖拽进度条、逐幕停、倍速、全屏剧场与导出高清视频）。' },
+      { t: 'add', html: '新增 <b>精确分数模式</b>（最简纯整数分式，零小数截断）、公式一键复制（<code>费用：表达式</code>）及暂列金固定金额填入。' },
+      { t: 'opt', html: '按真实求解顺序用标准符号（<code>x, y, z, {A}, S, E</code>）推导，附数字溯源表与 <code>0.00 元</code> 双向验算；多环 SVG 弧线错位防碰撞。' },
+      { t: 'opt', html: '规范库（<code>std-data.js</code> / <code>rules.js</code>）改为按需异步加载 + 空闲预取；数学原理惰性求值，输入响应更快。' },
+      { t: 'fix', html: 'Windows 桌面端移除运行期 DLL 释放与隐藏脚本调用，改用原生 Win32 API 并补齐 PE 元数据，消除 360 QVM 误报。' }
+    ]
+  },
+  {
+    ver: 'v1.1',
+    date: '2026-12-13',
+    title: '规范速查与 F2 计算器版',
+    items: [
+      { t: 'add', html: '离线内置 <b>公路规范速查</b>（2018 范本 425 条计量规则、财资〔2022〕136 号安全费、评标红线与 JTG 3830 取费公式）。' },
+      { t: 'add', html: '新增 <b>F2 悬浮验算计算器</b>，支持粘贴含 <code>{A}</code> 公式实时拆解与反算核对。' },
+      { t: 'opt', html: '增强「粘贴招标文字」：支持表格、逗号连写长段、预览单条剔除与追加到现有列表；支持保存个人常用方案与 <code>Ctrl+Z</code> 撤回。' }
+    ]
+  },
+  {
+    ver: 'v1.0',
+    date: '2026-12-10',
+    title: '首个正式版本',
+    items: [
+      { t: 'add', html: '基于 <code>BigInt</code> 精确有理数引擎与高斯消元破环的第 100 章公式助手，内置 10 套经典案例与深浅双主题。' }
+    ]
+  }
+];
+const CL_TAG_LBL = { add: '新增', fix: '修复', opt: '优化' };
+function renderChangelog() {
+  const el = document.getElementById('changelogTimeline');
+  const verEl = document.getElementById('clCurrentVer');
+  if (verEl) verEl.textContent = APP_VERSION;
+  if (!el) return;
+  el.innerHTML = CHANGELOG_ITEMS.map(rel => `
+    <div class="cl-release ${rel.latest ? 'is-latest' : ''}">
+      <div class="cl-rel-head">
+        <span class="cl-rel-ver">${escHtml(rel.ver)}</span>
+        <span class="cl-rel-title">${escHtml(rel.title)}</span>
+        ${rel.latest ? '<span class="cl-rel-badge">当前版本</span>' : ''}
+        <span class="cl-rel-date">${escHtml(rel.date)}</span>
+      </div>
+      <ul class="cl-list">
+        ${rel.items.map(it => `<li class="cl-item"><span class="cl-tag ${it.t}">${CL_TAG_LBL[it.t] || '更新'}</span><span>${it.html}</span></li>`).join('')}
+      </ul>
+    </div>`).join('');
+}
+function syncChangelogDot() {
+  const dot = document.getElementById('clNewDot');
+  if (!dot) return;
+  let seen = '';
+  try { seen = localStorage.getItem(CL_SEEN_KEY) || ''; } catch {}
+  dot.style.display = (seen === APP_VERSION) ? 'none' : 'block';
+}
+function openChangelog() {
+  renderChangelog();
+  document.getElementById('changelogModal').classList.add('open');
+  try { localStorage.setItem(CL_SEEN_KEY, APP_VERSION); } catch {}
+  syncChangelogDot();
+}
+function closeChangelog() { document.getElementById('changelogModal').classList.remove('open'); }
+
 const MOD_META = {
   formula: { title: '第 100 章公式助手', sub: '左侧调口径，右侧直接复制公式 · F2 计算器' },
   rules: { title: '公路规范离线速查', sub: '2018范本 100~700章计量规则词典 · 136号安全费正负面清单 · 评标红线 · JTG 3830' }
@@ -14233,6 +14418,7 @@ window.escHtml = escHtml;
   if (window.WeCostWorkbench && window.WeCostWorkbench.loadExternalPlugins) {
     window.WeCostWorkbench.loadExternalPlugins();
   }
+  syncChangelogDot();
 
   // 首屏完成渲染后再于浏览器空闲期静默预取规范库（不阻塞网页首屏，切换规范速查依旧秒开）
   const scheduleRulesPrefetch = () => { ensureRulesAssetsLoaded().catch(() => {}); };
@@ -14248,6 +14434,7 @@ window.escHtml = escHtml;
       if (mathModalState.open && mpCinema.getState().fullscreen) { mpCinema.toggleFullscreen(false); return; }
       if (mathModalState.open) { closeMathPrinciple(); return; }
       closeHelp();
+      closeChangelog();
       closeSavePresetModal();
       return;
     }
@@ -14278,5 +14465,6 @@ window.escHtml = escHtml;
 })();
 </script>
 <script src="./mini-calc.js" defer></script>
+<script src="./ocr.js" defer></script>
 </body>
 </html>
